@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>О компании — БрусДом</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: #F7F5F1; color: #1C1A16; overflow-x: hidden; cursor: none; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    button { border: none; background: none; cursor: none; font-family: inherit; }
+
+    :root {
+      --bg:        #F7F5F1;
+      --bg-alt:    #EEE9E1;
+      --bg-card:   #FFFFFF;
+      --accent:    #4F8C2E;
+      --accent2:   #326B18;
+      --accent-lt: #EBF4E4;
+      --glow:      rgba(79,140,46,0.12);
+      --text:      #1C1A16;
+      --muted:     #7A7268;
+      --border:    rgba(79,140,46,0.2);
+      --border2:   rgba(0,0,0,0.08);
+      --shadow:    0 2px 16px rgba(0,0,0,0.06);
+      --shadow-md: 0 8px 40px rgba(0,0,0,0.10);
+      --shadow-lg: 0 24px 80px rgba(0,0,0,0.13);
+      --radius:    16px;
+    }
+
+    /* ── Cursor ── */
+    .cursor { position:fixed;z-index:9999;width:12px;height:12px;background:var(--accent);border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);transition:width .25s,height .25s; }
+    .cursor-ring { position:fixed;z-index:9998;width:36px;height:36px;border:1.5px solid rgba(79,140,46,.45);border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);transition:width .25s,height .25s,border-color .25s; }
+    body:has(a:hover) .cursor,body:has(button:hover) .cursor{width:6px;height:6px;}
+    body:has(a:hover) .cursor-ring,body:has(button:hover) .cursor-ring{width:50px;height:50px;border-color:var(--accent);}
+
+    /* ── Grain ── */
+    body::before{content:'';position:fixed;inset:0;z-index:1;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");background-size:200px;pointer-events:none;opacity:.22;}
+
+    /* ── Reveal ── */
+    .reveal{opacity:0;transform:translateY(32px);transition:opacity .7s cubic-bezier(.4,0,.2,1),transform .7s cubic-bezier(.4,0,.2,1);}
+    .reveal.visible{opacity:1;transform:none;}
+    .reveal-left{opacity:0;transform:translateX(-32px);transition:opacity .7s cubic-bezier(.4,0,.2,1),transform .7s cubic-bezier(.4,0,.2,1);}
+    .reveal-right{opacity:0;transform:translateX(32px);transition:opacity .7s cubic-bezier(.4,0,.2,1),transform .7s cubic-bezier(.4,0,.2,1);}
+    .reveal-left.visible,.reveal-right.visible{opacity:1;transform:none;}
+    .delay-1{transition-delay:.1s}.delay-2{transition-delay:.2s}.delay-3{transition-delay:.3s}
+    .delay-4{transition-delay:.4s}.delay-5{transition-delay:.5s}.delay-6{transition-delay:.6s}
+
+    /* ── NAV ── */
+    .nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:20px 48px;display:flex;align-items:center;justify-content:space-between;transition:background .35s,padding .35s,box-shadow .35s;}
+    .nav.scrolled{background:rgba(247,245,241,.9);backdrop-filter:blur(20px);box-shadow:0 1px 0 rgba(0,0,0,.07);padding:14px 48px;}
+    .nav-logo{display:flex;align-items:center;gap:2px;font-size:20px;font-weight:900;letter-spacing:-.03em;color:var(--text);}
+    .nav-logo .logo-accent{background:var(--accent);color:#fff;padding:2px 9px;border-radius:7px;}
+    .nav-links{display:flex;align-items:center;gap:34px;}
+    .nav-links a{font-size:14px;font-weight:500;color:var(--muted);transition:color .2s;position:relative;}
+    .nav-links a::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:1.5px;background:var(--accent);transition:width .3s;}
+    .nav-links a:hover{color:var(--text);}
+    .nav-links a:hover::after,.nav-links a.active::after{width:100%;}
+    .nav-links a.active{color:var(--accent);}
+    .nav-right{display:flex;align-items:center;gap:20px;}
+    .nav-phone{font-size:14px;font-weight:700;color:var(--text);transition:color .2s;}
+    .nav-phone:hover{color:var(--accent);}
+    .nav-burger{display:none;flex-direction:column;gap:5px;width:28px;cursor:pointer;}
+    .nav-burger span{display:block;height:2px;background:var(--text);border-radius:2px;transition:transform .3s,opacity .3s;}
+    .nav-burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+    .nav-burger.open span:nth-child(2){opacity:0}
+    .nav-burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+    .mobile-menu{display:none;position:fixed;inset:0;z-index:99;background:rgba(247,245,241,.97);backdrop-filter:blur(20px);flex-direction:column;align-items:center;justify-content:center;gap:36px;opacity:0;pointer-events:none;transition:opacity .3s;}
+    .mobile-menu.open{opacity:1;pointer-events:all;}
+    .mobile-menu a{font-size:30px;font-weight:800;color:var(--muted);transition:color .2s;}
+    .mobile-menu a:hover{color:var(--accent);}
+
+    /* ── Shared typography ── */
+    .section-label{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;}
+    .section-label::before{content:'';display:block;width:24px;height:2px;background:var(--accent);border-radius:2px;}
+    .section-label.center{justify-content:center;}
+    .section-label.center::before{display:none;}
+    .section-title{font-size:clamp(28px,4vw,48px);font-weight:900;line-height:1.1;letter-spacing:-.025em;}
+    .section-title span{color:var(--accent);}
+    .section-text{color:var(--muted);font-size:15px;line-height:1.75;max-width:520px;}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:100px;font-weight:600;font-size:15px;transition:transform .2s,box-shadow .2s;}
+    .btn-primary{background:var(--accent);color:#fff;}
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(79,140,46,.35);}
+    .btn-outline{border:1.5px solid var(--border2);color:var(--text);}
+    .btn-outline:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px);}
+
+    /* ═══════════════════════════════════════════════════════════════
+       PAGE HERO
+    ═══════════════════════════════════════════════════════════════ */
+    .page-hero {
+      min-height: 92vh;
+      padding: 140px 48px 80px;
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center; gap: 60px;
+      position: relative; overflow: hidden;
+      background: var(--bg);
+    }
+    .page-hero::before {
+      content: '';
+      position: absolute; top: -200px; right: -200px;
+      width: 700px; height: 700px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(79,140,46,.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-leaf-deco {
+      position: absolute; pointer-events: none;
+    }
+    .hero-leaf-deco-1 { bottom: -80px; left: -60px; width: 340px; opacity: .7; }
+    .hero-leaf-deco-2 { top: 60px; right: 40%; width: 100px; opacity: .5; }
+    .breadcrumb{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-bottom:24px;}
+    .breadcrumb a{color:var(--muted);transition:color .2s;}
+    .breadcrumb a:hover{color:var(--accent);}
+    .breadcrumb-sep{color:rgba(0,0,0,.2);}
+    .hero-left { position: relative; z-index: 2; }
+    .hero-title-big {
+      font-size: clamp(38px,5vw,64px); font-weight: 900;
+      letter-spacing: -.03em; line-height: 1.08; margin-bottom: 24px;
+    }
+    .hero-title-big span { color: var(--accent); }
+    .hero-lead {
+      font-size: 16px; color: var(--muted); line-height: 1.78; max-width: 460px; margin-bottom: 32px;
+    }
+    .hero-meta {
+      display: flex; gap: 32px; flex-wrap: wrap;
+    }
+    .hero-meta-item { }
+    .hero-meta-num {
+      font-size: 36px; font-weight: 900; color: var(--accent); letter-spacing: -.03em; line-height: 1;
+    }
+    .hero-meta-label { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+    /* Right side visual */
+    .hero-right { position: relative; z-index: 2; }
+    .hero-img-wrap {
+      position: relative; border-radius: 24px; overflow: hidden;
+      height: 480px;
+      background: linear-gradient(145deg, #EBF4E4 0%, #C8E8BA 50%, #D4ECCA 100%);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: var(--shadow-lg);
+    }
+    .hero-img-wrap::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: repeating-linear-gradient(
+        90deg, rgba(79,140,46,.06) 0px, rgba(79,140,46,.06) 3px,
+        transparent 3px, transparent 56px
+      );
+    }
+    .hero-img-wrap svg { position: relative; z-index: 1; }
+    /* Floating info cards */
+    .float-card {
+      position: absolute; background: #fff;
+      border-radius: 16px; box-shadow: var(--shadow-md);
+      border: 1px solid rgba(0,0,0,.05);
+      padding: 14px 18px; display: flex; align-items: center; gap: 12px;
+      animation: floatY 4s ease-in-out infinite;
+    }
+    .float-card:nth-child(2) { animation-delay: -2s; }
+    .float-card-1 { bottom: 28px; left: -24px; }
+    .float-card-2 { top: 40px; right: -24px; }
+    @keyframes floatY { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+    .float-icon { font-size: 24px; }
+    .float-label { font-size: 11px; color: var(--muted); font-weight: 500; }
+    .float-val { font-size: 15px; font-weight: 800; color: var(--text); }
+    /* Location badge */
+    .location-badge {
+      position: absolute; top: 20px; left: 20px;
+      background: #fff; border-radius: 100px;
+      box-shadow: var(--shadow);
+      padding: 8px 16px; display: flex; align-items: center; gap: 8px;
+      font-size: 13px; font-weight: 600; color: var(--text);
+      border: 1px solid rgba(0,0,0,.05);
+    }
+    .location-dot { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 0 3px rgba(79,140,46,.2); }
+
+    /* ═══════════════════════════════════════════════════════════════
+       COUNTERS STRIP
+    ═══════════════════════════════════════════════════════════════ */
+    .counters-strip {
+      background: var(--text); padding: 56px 48px;
+      display: grid; grid-template-columns: repeat(4,1fr); gap: 0;
+    }
+    .counter-item {
+      text-align: center; padding: 0 20px;
+      border-right: 1px solid rgba(255,255,255,.08);
+    }
+    .counter-item:last-child { border-right: none; }
+    .counter-num {
+      font-size: clamp(36px,4vw,52px); font-weight: 900;
+      color: var(--accent); letter-spacing: -.04em; line-height: 1;
+      display: flex; align-items: baseline; justify-content: center; gap: 4px;
+    }
+    .counter-suf { font-size: 0.5em; color: rgba(255,255,255,.5); font-weight: 600; }
+    .counter-label { font-size: 14px; color: rgba(255,255,255,.45); margin-top: 10px; line-height: 1.5; }
+
+    /* ═══════════════════════════════════════════════════════════════
+       ИСТОРИЯ (TIMELINE)
+    ═══════════════════════════════════════════════════════════════ */
+    .history { padding: 100px 48px; background: var(--bg); }
+    .history-header { max-width: 540px; margin-bottom: 72px; }
+    .timeline {
+      position: relative;
+      display: flex; flex-direction: column; gap: 0;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute; left: 120px; top: 24px; bottom: 24px; width: 1.5px;
+      background: linear-gradient(to bottom, var(--accent), rgba(79,140,46,.1));
+    }
+    .tl-item {
+      display: grid; grid-template-columns: 120px 1fr;
+      gap: 40px; position: relative; padding-bottom: 52px;
+    }
+    .tl-item:last-child { padding-bottom: 0; }
+    .tl-year {
+      text-align: right; padding-top: 16px;
+      font-size: 22px; font-weight: 900; color: var(--accent);
+      letter-spacing: -.02em; position: relative;
+    }
+    .tl-dot {
+      position: absolute; right: -28px; top: 20px;
+      width: 16px; height: 16px; border-radius: 50%;
+      background: var(--accent); border: 3px solid var(--bg);
+      box-shadow: 0 0 0 3px rgba(79,140,46,.2);
+      transition: transform .3s;
+    }
+    .tl-item:hover .tl-dot { transform: scale(1.35); }
+    .tl-content {
+      background: var(--bg-card); border-radius: var(--radius);
+      border: 1px solid var(--border2); padding: 28px 32px;
+      box-shadow: var(--shadow);
+      transition: border-color .3s, box-shadow .3s, transform .3s;
+    }
+    .tl-item:hover .tl-content { border-color: var(--border); box-shadow: var(--shadow-md); transform: translateX(4px); }
+    .tl-title { font-size: 18px; font-weight: 800; color: var(--text); margin-bottom: 8px; }
+    .tl-text { font-size: 14px; color: var(--muted); line-height: 1.7; }
+    .tl-tag {
+      display: inline-flex; margin-top: 14px;
+      padding: 4px 12px; border-radius: 100px;
+      background: var(--accent-lt); border: 1px solid var(--border);
+      font-size: 12px; font-weight: 600; color: var(--accent);
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+       ПРОИЗВОДСТВО (FACTORY)
+    ═══════════════════════════════════════════════════════════════ */
+    .factory { padding: 100px 48px; background: var(--bg-alt); }
+    .factory-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;
+    }
+    .factory-img {
+      height: 440px; border-radius: 24px;
+      background: linear-gradient(145deg, #EBF4E4 0%, #D4ECCA 60%, #EAF3E2 100%);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+    .factory-img::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: repeating-linear-gradient(90deg, rgba(79,140,46,.06) 0, rgba(79,140,46,.06) 3px, transparent 3px, transparent 52px);
+    }
+    .factory-img svg { position: relative; z-index: 1; }
+    .factory-badge {
+      position: absolute; bottom: 20px; right: 20px;
+      background: #fff; border-radius: 14px; padding: 14px 18px;
+      box-shadow: var(--shadow-md); border: 1px solid rgba(0,0,0,.05);
+      display: flex; align-items: center; gap: 12px;
+    }
+    .factory-badge-icon { font-size: 26px; }
+    .factory-badge-text span { display: block; font-size: 12px; color: var(--muted); }
+    .factory-badge-text strong { font-size: 15px; font-weight: 800; color: var(--text); }
+    .factory-text { display: flex; flex-direction: column; gap: 28px; }
+    .factory-features { display: flex; flex-direction: column; gap: 14px; }
+    .factory-feat {
+      display: flex; align-items: flex-start; gap: 14px;
+      background: var(--bg-card); border: 1px solid var(--border2);
+      border-radius: 14px; padding: 18px 20px;
+      box-shadow: var(--shadow);
+      transition: border-color .3s, transform .3s;
+    }
+    .factory-feat:hover { border-color: var(--border); transform: translateX(4px); }
+    .feat-icon {
+      width: 40px; height: 40px; flex-shrink: 0;
+      background: var(--accent-lt); border: 1px solid var(--border);
+      border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px;
+    }
+    .feat-title { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+    .feat-text { font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+    /* ═══════════════════════════════════════════════════════════════
+       ЦЕННОСТИ
+    ═══════════════════════════════════════════════════════════════ */
+    .values { padding: 100px 48px; background: var(--bg); }
+    .values-header { text-align: center; margin-bottom: 60px; }
+    .values-grid {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 20px;
+    }
+    .value-card {
+      background: var(--bg-card); border: 1px solid var(--border2);
+      border-radius: 20px; padding: 36px 28px;
+      box-shadow: var(--shadow);
+      transition: transform .35s cubic-bezier(.4,0,.2,1), box-shadow .35s, border-color .3s;
+      position: relative; overflow: hidden;
+    }
+    .value-card::after {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 110%, var(--glow), transparent);
+      opacity: 0; transition: opacity .35s;
+    }
+    .value-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: var(--border); }
+    .value-card:hover::after { opacity: 1; }
+    .value-icon {
+      width: 56px; height: 56px;
+      background: var(--accent-lt); border: 1.5px solid var(--border);
+      border-radius: 14px; display: flex; align-items: center;
+      justify-content: center; font-size: 24px; margin-bottom: 20px;
+    }
+    .value-title { font-size: 20px; font-weight: 800; color: var(--text); margin-bottom: 12px; }
+    .value-text { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+    /* ═══════════════════════════════════════════════════════════════
+       КОМАНДА
+    ═══════════════════════════════════════════════════════════════ */
+    .team { padding: 100px 48px; background: var(--bg-alt); }
+    .team-header { margin-bottom: 56px; }
+    .team-grid {
+      display: grid; grid-template-columns: repeat(4,1fr); gap: 20px;
+    }
+    .team-card {
+      background: var(--bg-card); border: 1px solid var(--border2);
+      border-radius: 20px; overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform .35s, box-shadow .35s, border-color .3s;
+    }
+    .team-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: var(--border); }
+    .team-avatar {
+      height: 180px;
+      background: linear-gradient(145deg, #EBF4E4, #D4ECCA);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .team-avatar::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: repeating-linear-gradient(90deg, rgba(79,140,46,.05) 0, rgba(79,140,46,.05) 3px, transparent 3px, transparent 48px);
+    }
+    .avatar-letters {
+      width: 72px; height: 72px; border-radius: 50%;
+      background: var(--accent); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px; font-weight: 900; letter-spacing: -.02em;
+      box-shadow: 0 8px 24px rgba(79,140,46,.35);
+      position: relative; z-index: 1;
+    }
+    .team-info { padding: 20px; }
+    .team-name { font-size: 16px; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+    .team-role { font-size: 13px; color: var(--accent); font-weight: 600; margin-bottom: 10px; }
+    .team-bio { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+    /* ═══════════════════════════════════════════════════════════════
+       СЕРТИФИКАТЫ
+    ═══════════════════════════════════════════════════════════════ */
+    .certs { padding: 100px 48px; background: var(--bg); }
+    .certs-header { margin-bottom: 56px; display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+    .certs-grid {
+      display: grid; grid-template-columns: repeat(4,1fr); gap: 16px;
+    }
+    .cert-card {
+      background: var(--bg-card); border: 1px solid var(--border2);
+      border-radius: 16px; padding: 28px 20px;
+      text-align: center; box-shadow: var(--shadow);
+      transition: transform .3s, box-shadow .3s, border-color .3s;
+      display: flex; flex-direction: column; align-items: center; gap: 14px;
+    }
+    .cert-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--border); }
+    .cert-icon {
+      width: 64px; height: 80px; border-radius: 10px;
+      background: var(--accent-lt); border: 1.5px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px; position: relative;
+    }
+    .cert-icon::after {
+      content: '✓'; position: absolute; bottom: -8px; right: -8px;
+      width: 22px; height: 22px; border-radius: 50%;
+      background: var(--accent); color: #fff;
+      font-size: 11px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .cert-title { font-size: 14px; font-weight: 700; color: var(--text); line-height: 1.3; }
+    .cert-num { font-size: 12px; color: var(--muted); font-family: monospace; }
+
+    /* ═══════════════════════════════════════════════════════════════
+       МЕСТОПОЛОЖЕНИЕ
+    ═══════════════════════════════════════════════════════════════ */
+    .location-section { padding: 100px 48px; background: var(--bg-alt); }
+    .location-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .location-text { display: flex; flex-direction: column; gap: 28px; }
+    .location-facts { display: flex; flex-direction: column; gap: 12px; }
+    .loc-fact {
+      display: flex; align-items: flex-start; gap: 14px;
+      background: var(--bg-card); border-radius: 14px;
+      padding: 16px 20px; border: 1px solid var(--border2);
+      box-shadow: var(--shadow);
+    }
+    .loc-fact-icon {
+      width: 38px; height: 38px; flex-shrink: 0;
+      background: var(--accent-lt); border: 1px solid var(--border);
+      border-radius: 9px; display: flex; align-items: center;
+      justify-content: center; font-size: 17px;
+    }
+    .loc-fact-label { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 2px; }
+    .loc-fact-val { font-size: 14px; font-weight: 700; color: var(--text); }
+    /* Map visual */
+    .map-visual {
+      height: 420px; border-radius: 24px;
+      background: linear-gradient(145deg, #EBF4E4 0%, #D4ECCA 50%, #E8F2E2 100%);
+      position: relative; overflow: hidden;
+      box-shadow: var(--shadow-md);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .map-visual::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        repeating-linear-gradient(0deg, rgba(79,140,46,.04) 0, rgba(79,140,46,.04) 1px, transparent 1px, transparent 40px),
+        repeating-linear-gradient(90deg, rgba(79,140,46,.04) 0, rgba(79,140,46,.04) 1px, transparent 1px, transparent 40px);
+    }
+    .map-pin-group { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .map-pin {
+      width: 56px; height: 56px; border-radius: 50% 50% 50% 0;
+      background: var(--accent); transform: rotate(-45deg);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 24px rgba(79,140,46,.4);
+      animation: pinBounce 2s ease-in-out infinite;
+    }
+    @keyframes pinBounce { 0%,100%{transform:rotate(-45deg) translateY(0)} 50%{transform:rotate(-45deg) translateY(-8px)} }
+    .map-pin-inner { transform: rotate(45deg); font-size: 22px; }
+    .map-pin-pulse {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 90px; height: 90px; border-radius: 50%;
+      background: rgba(79,140,46,.12);
+      animation: pinPulse 2s ease-in-out infinite;
+    }
+    @keyframes pinPulse { 0%,100%{transform:translate(-50%,-50%) scale(1); opacity:1} 50%{transform:translate(-50%,-50%) scale(1.6); opacity:0} }
+    .map-city-label {
+      background: #fff; border-radius: 100px;
+      padding: 8px 18px; box-shadow: var(--shadow-md);
+      font-size: 14px; font-weight: 700; color: var(--text);
+      border: 1px solid rgba(0,0,0,.05);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .map-city-label::before { content: '📍'; font-size: 14px; }
+    /* Ural mountains illustration */
+    .map-mountains {
+      position: absolute; bottom: 0; left: 0; right: 0;
+    }
+    .map-forest-row {
+      position: absolute; bottom: 0; left: 0; right: 0;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════
+       CTA
+    ═══════════════════════════════════════════════════════════════ */
+    .about-cta {
+      padding: 100px 48px; background: var(--text);
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .about-cta::before {
+      content: '';
+      position: absolute; top: -200px; left: 50%; transform: translateX(-50%);
+      width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(79,140,46,.12) 0%, transparent 70%);
+    }
+    .cta-label { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 20px; }
+    .cta-title { font-size: clamp(28px,4vw,52px); font-weight: 900; color: #fff; letter-spacing: -.03em; line-height: 1.1; margin-bottom: 20px; }
+    .cta-title span { color: var(--accent); }
+    .cta-sub { font-size: 16px; color: rgba(255,255,255,.45); max-width: 440px; margin: 0 auto 40px; line-height: 1.7; }
+    .cta-actions { display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap; }
+    .btn-white { background: #fff; color: var(--text); }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(255,255,255,.18); }
+    .btn-ghost { border: 1.5px solid rgba(255,255,255,.18); color: rgba(255,255,255,.7); }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+    /* ═══════════════════════════════════════════════════════════════
+       FOOTER
+    ═══════════════════════════════════════════════════════════════ */
+    .footer{padding:52px 48px 28px;background:var(--text);}
+    .footer-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;margin-bottom:44px;}
+    .footer-logo{display:flex;align-items:center;gap:2px;font-size:20px;font-weight:900;letter-spacing:-.03em;color:#fff;margin-bottom:14px;}
+    .footer-logo .logo-accent{background:var(--accent);color:#fff;padding:2px 9px;border-radius:7px;}
+    .footer-brand p{font-size:14px;color:rgba(255,255,255,.4);line-height:1.75;max-width:260px;}
+    .footer-socials{display:flex;gap:10px;margin-top:18px;}
+    .footer-social{width:36px;height:36px;border-radius:8px;border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:rgba(255,255,255,.4);transition:border-color .2s,color .2s;}
+    .footer-social:hover{border-color:var(--accent);color:var(--accent);}
+    .footer-col-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;margin-bottom:18px;color:rgba(255,255,255,.3);}
+    .footer-links{display:flex;flex-direction:column;gap:10px;}
+    .footer-links a{font-size:14px;color:rgba(255,255,255,.55);transition:color .2s;}
+    .footer-links a:hover{color:var(--accent);}
+    .footer-bottom{display:flex;align-items:center;justify-content:space-between;padding-top:24px;border-top:1px solid rgba(255,255,255,.08);font-size:13px;color:rgba(255,255,255,.28);}
+
+    /* ── Responsive ── */
+    @media (max-width:1100px) {
+      .page-hero{grid-template-columns:1fr;min-height:auto;padding-bottom:60px;}
+      .hero-right{display:none;}
+      .values-grid{grid-template-columns:repeat(2,1fr);}
+      .team-grid{grid-template-columns:repeat(2,1fr);}
+      .certs-grid{grid-template-columns:repeat(2,1fr);}
+      .footer-top{grid-template-columns:1fr 1fr;}
+    }
+    @media (max-width:860px) {
+      .nav{padding:16px 20px;} .nav.scrolled{padding:12px 20px;}
+      .nav-links,.nav-right{display:none;} .nav-burger{display:flex;} .mobile-menu{display:flex;}
+      .page-hero{padding:110px 20px 60px;}
+      .counters-strip{grid-template-columns:repeat(2,1fr);padding:40px 20px;gap:32px;}
+      .counter-item{border-right:none;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:32px;}
+      .counter-item:nth-child(odd){border-right:1px solid rgba(255,255,255,.08);}
+      .counter-item:last-child,.counter-item:nth-last-child(2){border-bottom:none;}
+      .history{padding:60px 20px;}
+      .timeline::before{left:80px;}
+      .tl-item{grid-template-columns:80px 1fr;gap:24px;}
+      .factory{padding:60px 20px;}
+      .factory-grid{grid-template-columns:1fr;}
+      .values{padding:60px 20px;}
+      .values-grid{grid-template-columns:1fr;}
+      .team{padding:60px 20px;}
+      .team-grid{grid-template-columns:repeat(2,1fr);}
+      .certs{padding:60px 20px;}
+      .certs-grid{grid-template-columns:repeat(2,1fr);}
+      .certs-header{flex-direction:column;align-items:flex-start;}
+      .location-section{padding:60px 20px;}
+      .location-grid{grid-template-columns:1fr;}
+      .about-cta{padding:60px 20px;}
+      .footer{padding:40px 20px 20px;}
+      .footer-top{grid-template-columns:1fr;}
+      .footer-bottom{flex-direction:column;gap:8px;text-align:center;}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <nav class="mobile-menu" id="mobileMenu">
+    <a href="index.html" onclick="closeMobile()">Главная</a>
+    <a href="about.html" onclick="closeMobile()">О компании</a>
+    <a href="catalog.html" onclick="closeMobile()">Каталог</a>
+    <a href="index.html#portfolio" onclick="closeMobile()">Проекты</a>
+    <a href="index.html#contact" onclick="closeMobile()">Контакты</a>
+  </nav>
+
+  <nav class="nav" id="nav">
+    <a href="index.html" class="nav-logo"><span class="logo-accent">Брус</span>Дом</a>
+    <ul class="nav-links">
+      <li><a href="about.html" class="active">О компании</a></li>
+      <li><a href="index.html#why">Почему мы</a></li>
+      <li><a href="catalog.html">Каталог</a></li>
+      <li><a href="index.html#portfolio">Проекты</a></li>
+      <li><a href="index.html#contact">Контакты</a></li>
+    </ul>
+    <div class="nav-right">
+      <span style="font-size:14px;color:var(--muted)">Усть-Катав</span>
+      <a href="tel:+73516312345" class="nav-phone">+7 (3516) 3-12-34</a>
+    </div>
+    <div class="nav-burger" id="burger" onclick="toggleMobile()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- ═══ PAGE HERO ═══════════════════════════════════════════════ -->
+  <section class="page-hero">
+    <!-- Декоративные листья -->
+    <svg class="hero-leaf-deco hero-leaf-deco-1" viewBox="0 0 340 480" fill="none">
+      <path d="M100 460 C100 460 -40 280 40 100 C120 -60 260 40 260 40 C260 40 280 160 220 300 C175 400 100 460 100 460Z" fill="rgba(79,140,46,0.06)" stroke="rgba(79,140,46,0.1)" stroke-width="1.5"/>
+      <path d="M100 460 C100 460 120 300 140 160" stroke="rgba(79,140,46,0.12)" stroke-width="2"/>
+      <path d="M100 380 C60 340 30 280 40 200" stroke="rgba(79,140,46,0.08)" stroke-width="1"/>
+      <path d="M120 300 C160 270 200 230 220 160" stroke="rgba(79,140,46,0.08)" stroke-width="1"/>
+    </svg>
+    <svg class="hero-leaf-deco hero-leaf-deco-2" viewBox="0 0 120 180" fill="none">
+      <path d="M60 170C60 170 120 110 110 50C100-10 40 10 40 10C40 10 10 60 30 110C44 148 60 170 60 170Z" fill="rgba(79,140,46,0.07)" stroke="rgba(79,140,46,0.12)" stroke-width="1"/>
+      <path d="M60 170C60 170 60 100 60 50" stroke="rgba(79,140,46,0.12)" stroke-width="1.5"/>
+    </svg>
+
+    <div class="hero-left">
+      <div class="breadcrumb">
+        <a href="index.html">Главная</a>
+        <span class="breadcrumb-sep">/</span>
+        <span>О компании</span>
+      </div>
+      <h1 class="hero-title-big">
+        Строим из бруса<br>
+        <span>с душой</span><br>
+        с 2008 года
+      </h1>
+      <p class="hero-lead">
+        БрусДом — семейное производство из Усть-Катава. Мы делаем стенокомплекты из уральского бруса для тех, кто строит дом раз и навсегда — добротно, честно и в срок.
+      </p>
+      <div class="hero-meta">
+        <div class="hero-meta-item">
+          <div class="hero-meta-num"><span class="counter" data-target="15">0</span>+</div>
+          <div class="hero-meta-label">лет опыта</div>
+        </div>
+        <div class="hero-meta-item">
+          <div class="hero-meta-num"><span class="counter" data-target="1200">0</span>+</div>
+          <div class="hero-meta-label">проектов</div>
+        </div>
+        <div class="hero-meta-item">
+          <div class="hero-meta-num"><span class="counter" data-target="46">0</span></div>
+          <div class="hero-meta-label">регионов доставки</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-right reveal-right">
+      <div class="location-badge">
+        <div class="location-dot"></div>
+        Усть-Катав, Южный Урал
+      </div>
+      <div class="hero-img-wrap">
+        <!-- Factory + timber SVG illustration -->
+        <svg width="280" height="220" viewBox="0 0 280 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Building -->
+          <rect x="30" y="80" width="220" height="130" rx="4" fill="#D4ECCA" stroke="#4F8C2E" stroke-width="2"/>
+          <!-- Roof -->
+          <polygon points="20,80 140,30 260,80" fill="#C8E8BA" stroke="#4F8C2E" stroke-width="2"/>
+          <!-- Chimney -->
+          <rect x="180" y="42" width="18" height="32" rx="2" fill="#EBF4E4" stroke="#4F8C2E" stroke-width="1.5"/>
+          <ellipse cx="189" cy="40" rx="10" ry="4" fill="#D4ECCA" stroke="#4F8C2E" stroke-width="1.2"/>
+          <!-- Smoke -->
+          <path d="M189 38 Q195 28 188 18 Q182 8 190 0" stroke="rgba(79,140,46,0.3)" stroke-width="2" stroke-linecap="round" fill="none"/>
+          <path d="M192 35 Q200 24 193 14" stroke="rgba(79,140,46,0.2)" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+          <!-- Door -->
+          <rect x="118" y="148" width="44" height="62" rx="3" fill="#EBF4E4" stroke="#4F8C2E" stroke-width="1.5"/>
+          <!-- Windows -->
+          <rect x="48" y="100" width="44" height="36" rx="3" fill="#EBF4E4" stroke="#4F8C2E" stroke-width="1.5"/>
+          <line x1="70" y1="100" x2="70" y2="136" stroke="#4F8C2E" stroke-width="1"/>
+          <line x1="48" y1="118" x2="92" y2="118" stroke="#4F8C2E" stroke-width="1"/>
+          <rect x="188" y="100" width="44" height="36" rx="3" fill="#EBF4E4" stroke="#4F8C2E" stroke-width="1.5"/>
+          <line x1="210" y1="100" x2="210" y2="136" stroke="#4F8C2E" stroke-width="1"/>
+          <line x1="188" y1="118" x2="232" y2="118" stroke="#4F8C2E" stroke-width="1"/>
+          <!-- Wood grain lines on walls -->
+          <line x1="30" y1="112" x2="250" y2="112" stroke="#326B18" stroke-width=".7" stroke-dasharray="5 3"/>
+          <line x1="30" y1="128" x2="250" y2="128" stroke="#326B18" stroke-width=".7" stroke-dasharray="5 3"/>
+          <line x1="30" y1="144" x2="113" y2="144" stroke="#326B18" stroke-width=".7" stroke-dasharray="5 3"/>
+          <line x1="167" y1="144" x2="250" y2="144" stroke="#326B18" stroke-width=".7" stroke-dasharray="5 3"/>
+          <!-- Stacked logs at side -->
+          <rect x="4" y="160" width="26" height="8" rx="4" fill="#D4ECCA" stroke="#4F8C2E" stroke-width="1.2"/>
+          <rect x="4" y="152" width="26" height="8" rx="4" fill="#EBF4E4" stroke="#326B18" stroke-width="1"/>
+          <rect x="4" y="144" width="26" height="8" rx="4" fill="#D4ECCA" stroke="#4F8C2E" stroke-width="1.2"/>
+          <circle cx="28" cy="164" r="4" fill="#C8E8BA" stroke="#4F8C2E" stroke-width="1"/>
+          <!-- Trees -->
+          <polygon points="258,155 270,120 282,155" fill="#4F8C2E" opacity=".6"/>
+          <rect x="266" y="155" width="8" height="14" rx="1" fill="#326B18" opacity=".5"/>
+          <polygon points="248,163 258,132 268,163" fill="#4F8C2E" opacity=".5"/>
+          <rect x="255" y="163" width="6" height="12" rx="1" fill="#326B18" opacity=".4"/>
+          <!-- Ground line -->
+          <line x1="0" y1="210" x2="280" y2="210" stroke="#326B18" stroke-width="1.5" opacity=".3"/>
+          <!-- Grass tufts -->
+          <path d="M40 210 Q44 200 48 210" stroke="#4F8C2E" stroke-width="1.5" fill="none" opacity=".5"/>
+          <path d="M90 210 Q94 202 98 210" stroke="#4F8C2E" stroke-width="1.5" fill="none" opacity=".4"/>
+          <path d="M200 210 Q204 203 208 210" stroke="#4F8C2E" stroke-width="1.5" fill="none" opacity=".5"/>
+        </svg>
+        <div class="float-card float-card-1">
+          <div class="float-icon">🏭</div>
+          <div>
+            <div class="float-label">Площадь завода</div>
+            <div class="float-val">4 200 м²</div>
+          </div>
+        </div>
+        <div class="float-card float-card-2">
+          <div class="float-icon">🌲</div>
+          <div>
+            <div class="float-label">Сырьё</div>
+            <div class="float-val">Уральская сосна</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ COUNTERS ════════════════════════════════════════════════ -->
+  <div class="counters-strip">
+    <div class="counter-item reveal">
+      <div class="counter-num"><span class="counter" data-target="1200">0</span><span class="counter-suf">+</span></div>
+      <div class="counter-label">выполненных<br>проектов</div>
+    </div>
+    <div class="counter-item reveal delay-1">
+      <div class="counter-num"><span class="counter" data-target="4200">0</span><span class="counter-suf">м²</span></div>
+      <div class="counter-label">площадь<br>завода</div>
+    </div>
+    <div class="counter-item reveal delay-2">
+      <div class="counter-num"><span class="counter" data-target="46">0</span><span class="counter-suf"></span></div>
+      <div class="counter-label">регионов<br>доставки</div>
+    </div>
+    <div class="counter-item reveal delay-3">
+      <div class="counter-num"><span class="counter" data-target="98">0</span><span class="counter-suf">%</span></div>
+      <div class="counter-label">клиентов<br>возвращаются</div>
+    </div>
+  </div>
+
+  <!-- ═══ ИСТОРИЯ ══════════════════════════════════════════════════ -->
+  <section class="history">
+    <div class="history-header">
+      <div class="section-label">История</div>
+      <h2 class="section-title reveal">Как мы <span>росли</span></h2>
+      <p class="section-text reveal delay-1" style="margin-top:16px">
+        За 15 лет мы прошли путь от небольшой мастерской до полноценного производства с собственным парком станков и командой из 60 человек.
+      </p>
+    </div>
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <div class="tl-year">2008<div class="tl-dot"></div></div>
+        <div class="tl-content">
+          <div class="tl-title">Основание</div>
+          <p class="tl-text">Семья Громовых открывает небольшую мастерскую в Усть-Катаве. Первый заказ — баня 6×4 для соседей. Три человека, одна пила, большие планы.</p>
+          <span class="tl-tag">🌱 Начало пути</span>
+        </div>
+      </div>
+      <div class="tl-item reveal delay-1">
+        <div class="tl-year">2011<div class="tl-dot"></div></div>
+        <div class="tl-content">
+          <div class="tl-title">Первый завод</div>
+          <p class="tl-text">Арендуем первый производственный цех площадью 600 м². Закупаем профессиональный фрезерный станок. В команде уже 12 человек, выходим на соседние регионы.</p>
+          <span class="tl-tag">🏭 Производство</span>
+        </div>
+      </div>
+      <div class="tl-item reveal delay-2">
+        <div class="tl-year">2014<div class="tl-dot"></div></div>
+        <div class="tl-content">
+          <div class="tl-title">Клеёный брус</div>
+          <p class="tl-text">Запускаем линию клеёного бруса — первые в Челябинской области. Инвестируем в сушильные камеры и пресс-оборудование. Получаем сертификат ГОСТ 20850-84.</p>
+          <span class="tl-tag">📜 Сертификация</span>
+        </div>
+      </div>
+      <div class="tl-item reveal delay-3">
+        <div class="tl-year">2017<div class="tl-dot"></div></div>
+        <div class="tl-content">
+          <div class="tl-title">Собственный завод</div>
+          <p class="tl-text">Строим собственное здание завода площадью 4 200 м². Запускаем D-log профиль. Собственный автопарк из 8 грузовиков. Доставляем в 30+ регионов России.</p>
+          <span class="tl-tag">🚀 Рост</span>
+        </div>
+      </div>
+      <div class="tl-item reveal delay-4">
+        <div class="tl-year">2021<div class="tl-dot"></div></div>
+        <div class="tl-content">
+          <div class="tl-title">Цифровое проектирование</div>
+          <p class="tl-text">Внедряем систему компьютерного проектирования BIM. Каждый элемент нумеруется, маркируется и привязывается к проектной документации. Погрешность — ±2 мм.</p>
+          <span class="tl-tag">💻 Технологии</span>
+        </div>
+      </div>
+      <div class="tl-item reveal delay-5">
+        <div class="tl-year">2024<div class="tl-dot"></div></div>
+        <div class="tl-content">
+          <div class="tl-title">Сегодня</div>
+          <p class="tl-text">60 сотрудников, 4 200 м² производства, 46 регионов доставки. Более 1 200 реализованных объектов. Продолжаем расти и держать слово.</p>
+          <span class="tl-tag">🏆 Сегодня</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ ПРОИЗВОДСТВО ═════════════════════════════════════════════ -->
+  <section class="factory">
+    <div class="factory-grid">
+      <div class="factory-img reveal-left">
+        <svg width="260" height="200" viewBox="0 0 260 200" fill="none">
+          <!-- CNC machine silhouette -->
+          <rect x="20" y="100" width="220" height="80" rx="6" fill="#D4ECCA" stroke="#4F8C2E" stroke-width="1.5"/>
+          <rect x="30" y="80" width="200" height="25" rx="4" fill="#EBF4E4" stroke="#326B18" stroke-width="1.2"/>
+          <!-- Rails -->
+          <rect x="40" y="75" width="180" height="8" rx="4" fill="#C8E8BA" stroke="#4F8C2E" stroke-width="1"/>
+          <!-- CNC head -->
+          <rect x="100" y="55" width="60" height="30" rx="4" fill="#D4ECCA" stroke="#4F8C2E" stroke-width="1.5"/>
+          <rect x="124" y="85" width="12" height="20" rx="2" fill="#4F8C2E" opacity=".4"/>
+          <circle cx="130" cy="105" r="4" fill="#4F8C2E" opacity=".6"/>
+          <!-- Workpiece (timber) -->
+          <rect x="50" y="108" width="160" height="14" rx="7" fill="#EBF4E4" stroke="#4F8C2E" stroke-width="1.2"/>
+          <!-- Measurement markings -->
+          <line x1="50" y1="128" x2="50" y2="135" stroke="#326B18" stroke-width="1"/>
+          <line x1="90" y1="128" x2="90" y2="133" stroke="#326B18" stroke-width=".8"/>
+          <line x1="130" y1="128" x2="130" y2="135" stroke="#326B18" stroke-width="1"/>
+          <line x1="170" y1="128" x2="170" y2="133" stroke="#326B18" stroke-width=".8"/>
+          <line x1="210" y1="128" x2="210" y2="135" stroke="#326B18" stroke-width="1"/>
+          <!-- Saw blades -->
+          <circle cx="60" cy="50" r="20" fill="none" stroke="#4F8C2E" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <circle cx="60" cy="50" r="8" fill="#EBF4E4" stroke="#4F8C2E" stroke-width="1"/>
+          <line x1="60" y1="30" x2="60" y2="70" stroke="#4F8C2E" stroke-width=".8"/>
+          <line x1="40" y1="50" x2="80" y2="50" stroke="#4F8C2E" stroke-width=".8"/>
+          <!-- Stacked output -->
+          <rect x="180" y="30" width="60" height="10" rx="5" fill="#D4ECCA" stroke="#4F8C2E" stroke-width="1"/>
+          <rect x="183" y="20" width="54" height="10" rx="5" fill="#EBF4E4" stroke="#326B18" stroke-width=".9"/>
+          <rect x="180" y="10" width="60" height="10" rx="5" fill="#D4ECCA" stroke="#4F8C2E" stroke-width="1"/>
+          <!-- Support legs -->
+          <rect x="30" y="178" width="12" height="20" rx="2" fill="#D4ECCA" stroke="#4F8C2E" stroke-width="1"/>
+          <rect x="218" y="178" width="12" height="20" rx="2" fill="#D4ECCA" stroke="#4F8C2E" stroke-width="1"/>
+        </svg>
+        <div class="factory-badge">
+          <div class="factory-badge-icon">⚙️</div>
+          <div class="factory-badge-text">
+            <span>Оборудование</span>
+            <strong>Weinig, Германия</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="factory-text reveal-right">
+        <div>
+          <div class="section-label">Производство</div>
+          <h2 class="section-title">Завод в <span>Усть-Катаве</span></h2>
+        </div>
+        <p class="section-text">
+          Наш завод расположен в сердце Южного Урала — рядом с лесными массивами, откуда мы получаем первоклассную уральскую сосну. Полный цикл производства под одной крышей.
+        </p>
+        <div class="factory-features">
+          <div class="factory-feat reveal delay-1">
+            <div class="feat-icon">🔩</div>
+            <div>
+              <div class="feat-title">Немецкие станки Weinig</div>
+              <p class="feat-text">Профилирование, строгание и нарезка чашек с погрешностью ±2 мм. Полная автоматизация процесса.</p>
+            </div>
+          </div>
+          <div class="factory-feat reveal delay-2">
+            <div class="feat-icon">💧</div>
+            <div>
+              <div class="feat-title">Камерная сушка</div>
+              <p class="feat-text">Собственные сушильные камеры объёмом 800 м³. Влажность бруса доводим до 18–20% перед отгрузкой.</p>
+            </div>
+          </div>
+          <div class="factory-feat reveal delay-3">
+            <div class="feat-icon">📐</div>
+            <div>
+              <div class="feat-title">BIM-проектирование</div>
+              <p class="feat-text">Каждый элемент проектируется в 3D, маркируется и нумеруется. Монтаж на участке — как конструктор.</p>
+            </div>
+          </div>
+          <div class="factory-feat reveal delay-4">
+            <div class="feat-icon">✅</div>
+            <div>
+              <div class="feat-title">Контрольная сборка</div>
+              <p class="feat-text">Перед отгрузкой собираем стенокомплект на нашей площадке — устраняем все несоответствия заранее.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ ЦЕННОСТИ ═════════════════════════════════════════════════ -->
+  <section class="values">
+    <div class="values-header">
+      <div class="section-label center">Наши принципы</div>
+      <h2 class="section-title reveal">Что для нас <span>важно</span></h2>
+    </div>
+    <div class="values-grid">
+      <div class="value-card reveal delay-1">
+        <div class="value-icon">🤝</div>
+        <div class="value-title">Честность</div>
+        <p class="value-text">Называем реальные сроки и стоимость с первого звонка. Не обещаем невозможного и не берём скрытых наценок. Договор — закон для обеих сторон.</p>
+      </div>
+      <div class="value-card reveal delay-2">
+        <div class="value-icon">🌲</div>
+        <div class="value-title">Уральское качество</div>
+        <p class="value-text">Работаем только с уральской сосной и елью — плотной, прямослойной, с минимальным количеством сучков. Лес заготавливается зимой для максимальной прочности.</p>
+      </div>
+      <div class="value-card reveal delay-3">
+        <div class="value-icon">👨‍👩‍👧</div>
+        <div class="value-title">Семейный подход</div>
+        <p class="value-text">Мы семейное предприятие, и к каждому клиенту относимся как к своим. Директор лично берёт трубку. Спустя годы клиенты становятся друзьями.</p>
+      </div>
+      <div class="value-card reveal delay-1">
+        <div class="value-icon">📅</div>
+        <div class="value-title">Сроки — свято</div>
+        <p class="value-text">За 15 лет не было ни одного случая срыва сроков без предупреждения. Если что-то меняется — звоним первыми, предлагаем решение.</p>
+      </div>
+      <div class="value-card reveal delay-2">
+        <div class="value-icon">♻️</div>
+        <div class="value-title">Ответственность</div>
+        <p class="value-text">Отходы производства идут на отопление завода и в продажу как дрова. Лес заготавливаем у сертифицированных поставщиков с лицензией на рубку.</p>
+      </div>
+      <div class="value-card reveal delay-3">
+        <div class="value-icon">🎓</div>
+        <div class="value-title">Развитие</div>
+        <p class="value-text">Ежегодно отправляем сотрудников на профессиональные курсы. Следим за новинками в деревянном домостроении и внедряем лучшие технологии.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ КОМАНДА ══════════════════════════════════════════════════ -->
+  <section class="team">
+    <div class="team-header">
+      <div class="section-label">Люди</div>
+      <h2 class="section-title reveal">Наша <span>команда</span></h2>
+      <p class="section-text reveal delay-1" style="margin-top:14px">
+        60 человек, большинство из которых работают с нами более 5 лет. Это люди, которые знают дерево, уважают своё дело и гордятся результатом.
+      </p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card reveal delay-1">
+        <div class="team-avatar">
+          <div class="avatar-letters">АГ</div>
+        </div>
+        <div class="team-info">
+          <div class="team-name">Алексей Громов</div>
+          <div class="team-role">Основатель и директор</div>
+          <p class="team-bio">Потомственный плотник. Основал компанию в 2008 году вместе с отцом. Лично контролирует качество каждой крупной партии.</p>
+        </div>
+      </div>
+      <div class="team-card reveal delay-2">
+        <div class="team-avatar">
+          <div class="avatar-letters">ЕГ</div>
+        </div>
+        <div class="team-info">
+          <div class="team-name">Елена Громова</div>
+          <div class="team-role">Директор по развитию</div>
+          <p class="team-bio">Отвечает за клиентский сервис и новые направления. Построила систему работы с клиентами, при которой каждый чувствует себя важным.</p>
+        </div>
+      </div>
+      <div class="team-card reveal delay-3">
+        <div class="team-avatar">
+          <div class="avatar-letters">СП</div>
+        </div>
+        <div class="team-info">
+          <div class="team-name">Сергей Петров</div>
+          <div class="team-role">Главный технолог</div>
+          <p class="team-bio">25 лет в деревообработке. Настраивает станки и разрабатывает технологические карты. Знает о профилировании бруса всё.</p>
+        </div>
+      </div>
+      <div class="team-card reveal delay-4">
+        <div class="team-avatar">
+          <div class="avatar-letters">МК</div>
+        </div>
+        <div class="team-info">
+          <div class="team-name">Марина Козлова</div>
+          <div class="team-role">Руководитель проектов</div>
+          <p class="team-bio">Ведёт клиента от первого звонка до доставки. Каждый клиент знает имя своего менеджера и может позвонить в любое время.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ СЕРТИФИКАТЫ ══════════════════════════════════════════════ -->
+  <section class="certs">
+    <div class="certs-header">
+      <div>
+        <div class="section-label">Документы</div>
+        <h2 class="section-title reveal">Сертификаты<br>и <span>лицензии</span></h2>
+      </div>
+      <p class="section-text reveal">
+        Вся продукция сертифицирована по действующим российским ГОСТам. Документы предоставляем с каждой поставкой.
+      </p>
+    </div>
+    <div class="certs-grid">
+      <div class="cert-card reveal delay-1">
+        <div class="cert-icon">📄</div>
+        <div class="cert-title">ГОСТ 8242-88<br>Профилированный брус</div>
+        <div class="cert-num">№ СТ-2847-2019</div>
+      </div>
+      <div class="cert-card reveal delay-2">
+        <div class="cert-icon">📋</div>
+        <div class="cert-title">ГОСТ 20850-84<br>Клеёный брус</div>
+        <div class="cert-num">№ СТ-3921-2020</div>
+      </div>
+      <div class="cert-card reveal delay-3">
+        <div class="cert-icon">🔬</div>
+        <div class="cert-title">ГОСТ 9685-61<br>D-log профиль</div>
+        <div class="cert-num">№ СТ-4150-2021</div>
+      </div>
+      <div class="cert-card reveal delay-4">
+        <div class="cert-icon">🛡️</div>
+        <div class="cert-title">ISO 9001:2015<br>Система менеджмента</div>
+        <div class="cert-num">№ RU-2022-4891</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ МЕСТОПОЛОЖЕНИЕ ═══════════════════════════════════════════ -->
+  <section class="location-section">
+    <div class="location-grid">
+      <div class="location-text reveal-left">
+        <div>
+          <div class="section-label">Где мы находимся</div>
+          <h2 class="section-title">Усть-Катав —<br>сердце <span>Урала</span></h2>
+        </div>
+        <p class="section-text">
+          Усть-Катав — промышленный город в Челябинской области, окружённый уральскими лесами. Здесь растёт лучшая хвойная древесина — плотная, с минимальной смолистостью и ровным волокном.
+        </p>
+        <div class="location-facts">
+          <div class="loc-fact">
+            <div class="loc-fact-icon">📍</div>
+            <div>
+              <div class="loc-fact-label">Адрес завода</div>
+              <div class="loc-fact-val">Челябинская обл., г. Усть-Катав, ул. Заводская, 18</div>
+            </div>
+          </div>
+          <div class="loc-fact">
+            <div class="loc-fact-icon">🚗</div>
+            <div>
+              <div class="loc-fact-label">От Челябинска</div>
+              <div class="loc-fact-val">190 км по трассе М-5 «Урал» (~2 часа)</div>
+            </div>
+          </div>
+          <div class="loc-fact">
+            <div class="loc-fact-icon">🚗</div>
+            <div>
+              <div class="loc-fact-label">От Уфы</div>
+              <div class="loc-fact-val">180 км по трассе М-5 (~2 часа)</div>
+            </div>
+          </div>
+          <div class="loc-fact">
+            <div class="loc-fact-icon">⏰</div>
+            <div>
+              <div class="loc-fact-label">Часы работы</div>
+              <div class="loc-fact-val">Пн–Пт: 8:00–18:00, Сб: 9:00–15:00</div>
+            </div>
+          </div>
+          <div class="loc-fact">
+            <div class="loc-fact-icon">📞</div>
+            <div>
+              <div class="loc-fact-label">Телефон</div>
+              <div class="loc-fact-val">+7 (3516) 3-12-34</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="map-visual reveal-right">
+        <!-- Forest / Ural mountains decorative -->
+        <svg class="map-mountains" viewBox="0 0 600 200" fill="none" preserveAspectRatio="none">
+          <path d="M0 200 L80 100 L140 150 L220 60 L300 130 L360 80 L440 120 L520 50 L600 90 L600 200 Z" fill="rgba(79,140,46,0.08)"/>
+          <path d="M0 200 L60 140 L120 170 L200 90 L270 150 L340 100 L420 140 L500 80 L580 120 L600 110 L600 200 Z" fill="rgba(79,140,46,0.06)"/>
+        </svg>
+        <!-- Forest trees decorative -->
+        <svg class="map-forest-row" viewBox="0 0 600 100" fill="none">
+          <polygon points="30,80 50,40 70,80" fill="rgba(79,140,46,0.15)"/>
+          <polygon points="55,80 72,48 89,80" fill="rgba(79,140,46,0.12)"/>
+          <polygon points="510,80 530,42 550,80" fill="rgba(79,140,46,0.15)"/>
+          <polygon points="535,80 552,50 569,80" fill="rgba(79,140,46,0.12)"/>
+          <polygon points="555,80 568,55 581,80" fill="rgba(79,140,46,0.1)"/>
+        </svg>
+        <!-- Pin -->
+        <div class="map-pin-group">
+          <div style="position:relative;display:flex;align-items:center;justify-content:center;width:90px;height:90px;">
+            <div class="map-pin-pulse"></div>
+            <div class="map-pin"><div class="map-pin-inner">🏭</div></div>
+          </div>
+          <div class="map-city-label">Усть-Катав, Челябинская обл.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CTA ══════════════════════════════════════════════════════ -->
+  <section class="about-cta">
+    <div style="position:relative;z-index:2;">
+      <div class="cta-label">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="#4F8C2E" stroke-width="1.5"/><path d="M8 4v4l3 2" stroke="#4F8C2E" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Готовы к работе
+      </div>
+      <h2 class="cta-title reveal">Давайте обсудим<br>ваш <span>проект</span></h2>
+      <p class="cta-sub">Оставьте заявку — перезвоним в течение 30 минут. Рассчитаем стоимость стенокомплекта под ваш проект бесплатно.</p>
+      <div class="cta-actions">
+        <a href="index.html#contact" class="btn btn-white">Оставить заявку</a>
+        <a href="catalog.html" class="btn btn-ghost">Смотреть каталог</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ════════════════════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo"><span class="logo-accent">Брус</span>Дом</div>
+        <p>Производство стенокомплектов из профилированного и клеёного бруса. Собственный завод в Усть-Катаве. Работаем по всей России с 2008 года.</p>
+        <div class="footer-socials">
+          <a href="#" class="footer-social">VK</a>
+          <a href="#" class="footer-social">TG</a>
+          <a href="#" class="footer-social">YT</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Компания</div>
+        <div class="footer-links">
+          <a href="about.html">О нас</a>
+          <a href="index.html#why">Преимущества</a>
+          <a href="index.html#portfolio">Проекты</a>
+          <a href="#">Вакансии</a>
+          <a href="index.html#contact">Контакты</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Каталог</div>
+        <div class="footer-links">
+          <a href="catalog.html">Профилированный брус</a>
+          <a href="catalog.html">Клеёный брус</a>
+          <a href="catalog.html">D-log профиль</a>
+          <a href="catalog.html">Заказать расчёт</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Контакты</div>
+        <div class="footer-links">
+          <a href="tel:+73516312345">+7 (3516) 3-12-34</a>
+          <a href="mailto:info@brusdом.ru">info@brusdом.ru</a>
+          <a href="#">г. Усть-Катав, ул. Заводская, 18</a>
+          <a href="#">Пн–Пт: 8:00–18:00</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 БрусДом, Усть-Катав. Все права защищены.</span>
+      <span>Политика конфиденциальности</span>
+    </div>
+  </footer>
+
+  <script>
+    /* ── Cursor ── */
+    const cursor = document.getElementById('cursor'), ring = document.getElementById('cursorRing');
+    let mx=0,my=0,rx=0,ry=0;
+    document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+    (function anim(){cursor.style.left=mx+'px';cursor.style.top=my+'px';rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(anim);})();
+
+    /* ── Nav ── */
+    const nav=document.getElementById('nav');
+    window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40),{passive:true});
+
+    /* ── Mobile ── */
+    const burger=document.getElementById('burger'),mob=document.getElementById('mobileMenu');
+    function toggleMobile(){burger.classList.toggle('open');mob.classList.toggle('open');document.body.style.overflow=mob.classList.contains('open')?'hidden':'';}
+    function closeMobile(){burger.classList.remove('open');mob.classList.remove('open');document.body.style.overflow='';}
+
+    /* ── Reveal ── */
+    const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}}),{threshold:.1});
+    document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>obs.observe(el));
+
+    /* ── Counters ── */
+    const cObs=new IntersectionObserver(es=>{
+      es.forEach(e=>{
+        if(!e.isIntersecting)return;
+        const el=e.target,target=+el.dataset.target,inc=target/(1800/16);
+        let cur=0;
+        const t=setInterval(()=>{cur+=inc;if(cur>=target){cur=target;clearInterval(t);}el.textContent=Math.floor(cur).toLocaleString('ru');},16);
+        cObs.unobserve(el);
+      });
+    },{threshold:.5});
+    document.querySelectorAll('.counter').forEach(c=>cObs.observe(c));
+  </script>
+</body>
+</html>

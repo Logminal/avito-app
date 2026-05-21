@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Каталог — БрусДом</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: #F7F5F1; color: #1C1A16; overflow-x: hidden; cursor: none; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    button { border: none; background: none; cursor: none; font-family: inherit; }
+
+    :root {
+      --bg:        #F7F5F1;
+      --bg-alt:    #EEE9E1;
+      --bg-card:   #FFFFFF;
+      --accent:    #4F8C2E;
+      --accent2:   #326B18;
+      --accent-lt: #EBF4E4;
+      --glow:      rgba(79,140,46,0.12);
+      --text:      #1C1A16;
+      --muted:     #7A7268;
+      --border:    rgba(79,140,46,0.2);
+      --border2:   rgba(0,0,0,0.08);
+      --shadow:    0 2px 16px rgba(0,0,0,0.06);
+      --shadow-md: 0 8px 40px rgba(0,0,0,0.10);
+      --shadow-lg: 0 24px 80px rgba(0,0,0,0.13);
+      --radius:    16px;
+    }
+
+    /* ── Cursor ── */
+    .cursor { position:fixed; z-index:9999; width:12px; height:12px; background:var(--accent); border-radius:50%; pointer-events:none; transform:translate(-50%,-50%); transition:width .25s,height .25s; }
+    .cursor-ring { position:fixed; z-index:9998; width:36px; height:36px; border:1.5px solid rgba(79,140,46,.45); border-radius:50%; pointer-events:none; transform:translate(-50%,-50%); transition:width .25s,height .25s,border-color .25s; }
+    body:has(a:hover) .cursor, body:has(button:hover) .cursor { width:6px; height:6px; }
+    body:has(a:hover) .cursor-ring, body:has(button:hover) .cursor-ring { width:50px; height:50px; border-color:var(--accent); }
+
+    /* ── Grain ── */
+    body::before { content:''; position:fixed; inset:0; z-index:1; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E"); background-size:200px; pointer-events:none; opacity:.22; }
+
+    /* ── Reveal ── */
+    .reveal { opacity:0; transform:translateY(28px); transition:opacity .65s cubic-bezier(.4,0,.2,1),transform .65s cubic-bezier(.4,0,.2,1); }
+    .reveal.visible { opacity:1; transform:none; }
+    .delay-1{transition-delay:.08s} .delay-2{transition-delay:.16s} .delay-3{transition-delay:.24s}
+    .delay-4{transition-delay:.32s} .delay-5{transition-delay:.40s} .delay-6{transition-delay:.48s}
+    .delay-7{transition-delay:.56s} .delay-8{transition-delay:.64s} .delay-9{transition-delay:.72s}
+
+    /* ── NAV ── */
+    .nav { position:fixed; top:0; left:0; right:0; z-index:100; padding:20px 48px; display:flex; align-items:center; justify-content:space-between; transition:background .35s,padding .35s,box-shadow .35s; }
+    .nav.scrolled { background:rgba(247,245,241,.9); backdrop-filter:blur(20px); box-shadow:0 1px 0 rgba(0,0,0,.07); padding:14px 48px; }
+    .nav-logo { display:flex; align-items:center; gap:2px; font-size:20px; font-weight:900; letter-spacing:-.03em; color:var(--text); }
+    .nav-logo .logo-accent { background:var(--accent); color:#fff; padding:2px 9px; border-radius:7px; }
+    .nav-links { display:flex; align-items:center; gap:34px; }
+    .nav-links a { font-size:14px; font-weight:500; color:var(--muted); transition:color .2s; position:relative; }
+    .nav-links a::after { content:''; position:absolute; bottom:-2px; left:0; width:0; height:1.5px; background:var(--accent); transition:width .3s; }
+    .nav-links a:hover { color:var(--text); }
+    .nav-links a:hover::after, .nav-links a.active::after { width:100%; }
+    .nav-links a.active { color:var(--accent); }
+    .nav-right { display:flex; align-items:center; gap:20px; }
+    .nav-phone { font-size:14px; font-weight:700; color:var(--text); transition:color .2s; }
+    .nav-phone:hover { color:var(--accent); }
+    .nav-burger { display:none; flex-direction:column; gap:5px; width:28px; cursor:pointer; }
+    .nav-burger span { display:block; height:2px; background:var(--text); border-radius:2px; transition:transform .3s,opacity .3s; }
+    .nav-burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+    .nav-burger.open span:nth-child(2){opacity:0}
+    .nav-burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+    .mobile-menu { display:none; position:fixed; inset:0; z-index:99; background:rgba(247,245,241,.97); backdrop-filter:blur(20px); flex-direction:column; align-items:center; justify-content:center; gap:36px; opacity:0; pointer-events:none; transition:opacity .3s; }
+    .mobile-menu.open { opacity:1; pointer-events:all; }
+    .mobile-menu a { font-size:30px; font-weight:800; color:var(--muted); transition:color .2s; }
+    .mobile-menu a:hover { color:var(--accent); }
+
+    /* ── PAGE HERO ── */
+    .page-hero {
+      padding: 140px 48px 64px;
+      background: var(--bg);
+      position: relative; overflow: hidden;
+    }
+    .page-hero::before {
+      content: '';
+      position: absolute; top: -200px; right: -200px;
+      width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(79,140,46,.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .breadcrumb {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 13px; color: var(--muted); margin-bottom: 20px;
+    }
+    .breadcrumb a { color: var(--muted); transition: color .2s; }
+    .breadcrumb a:hover { color: var(--accent); }
+    .breadcrumb-sep { color: rgba(0,0,0,.2); }
+    .page-hero h1 {
+      font-size: clamp(32px,4.5vw,54px); font-weight: 900;
+      letter-spacing: -.03em; line-height: 1.1;
+    }
+    .page-hero h1 span { color: var(--accent); }
+    .page-hero-sub {
+      font-size: 15px; color: var(--muted); margin-top: 12px; line-height: 1.7;
+      max-width: 480px;
+    }
+    .results-count {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--accent-lt); border: 1px solid var(--border);
+      color: var(--accent); padding: 5px 14px; border-radius: 100px;
+      font-size: 13px; font-weight: 600; margin-top: 18px;
+    }
+
+    /* ── FILTER BAR ── */
+    .filter-bar {
+      position: sticky; top: 60px; z-index: 50;
+      background: rgba(247,245,241,.92); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border2);
+      padding: 0 48px;
+      transition: top .35s;
+    }
+    .filter-inner {
+      display: flex; align-items: center; gap: 0;
+      overflow-x: auto; scrollbar-width: none;
+    }
+    .filter-inner::-webkit-scrollbar { display: none; }
+    .filter-group {
+      display: flex; align-items: center; gap: 0;
+      border-right: 1px solid var(--border2); padding: 14px 24px 14px 0; margin-right: 24px;
+      flex-shrink: 0;
+    }
+    .filter-group:last-of-type { border-right: none; }
+    .filter-group-label {
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .1em; color: var(--muted); margin-right: 12px; flex-shrink: 0;
+    }
+    .filter-chips { display: flex; gap: 6px; flex-wrap: nowrap; }
+    .chip {
+      padding: 6px 14px; border-radius: 100px;
+      border: 1.5px solid var(--border2);
+      font-size: 13px; font-weight: 500; color: var(--muted);
+      background: transparent; cursor: pointer;
+      transition: border-color .2s, color .2s, background .2s;
+      white-space: nowrap;
+    }
+    .chip:hover { border-color: var(--border); color: var(--text); }
+    .chip.active { border-color: var(--accent); color: var(--accent); background: var(--accent-lt); }
+
+    /* Sort + view controls */
+    .filter-controls {
+      margin-left: auto; display: flex; align-items: center; gap: 12px; flex-shrink: 0; padding: 14px 0;
+    }
+    .sort-select {
+      appearance: none; background: transparent;
+      border: 1.5px solid var(--border2); border-radius: 10px;
+      padding: 7px 32px 7px 12px; font-size: 13px; font-weight: 500;
+      color: var(--text); font-family: inherit; cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%237A7268' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 10px center;
+      transition: border-color .2s; outline: none;
+    }
+    .sort-select:focus { border-color: var(--accent); }
+    .view-btns { display: flex; gap: 4px; }
+    .view-btn {
+      width: 34px; height: 34px; border-radius: 8px;
+      border: 1.5px solid var(--border2); cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted); transition: border-color .2s, color .2s, background .2s;
+    }
+    .view-btn.active { border-color: var(--accent); color: var(--accent); background: var(--accent-lt); }
+    .view-btn:hover { border-color: var(--border); color: var(--text); }
+
+    /* ── CATALOG BODY ── */
+    .catalog-body { padding: 40px 48px 80px; }
+    .products-grid {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 20px;
+      transition: opacity .3s;
+    }
+    .products-grid.list-view { grid-template-columns: 1fr; }
+    .products-grid.filtering { opacity: .4; pointer-events: none; }
+
+    /* ── PRODUCT CARD ── */
+    .product-card {
+      background: var(--bg-card); border: 1px solid var(--border2);
+      border-radius: 20px; overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform .35s cubic-bezier(.4,0,.2,1), box-shadow .35s, border-color .3s;
+      display: flex; flex-direction: column;
+      position: relative;
+    }
+    .product-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: var(--border); }
+
+    /* Badge */
+    .card-badge {
+      position: absolute; top: 14px; left: 14px; z-index: 2;
+      padding: 4px 10px; border-radius: 100px;
+      font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+    }
+    .badge-hit  { background: var(--accent); color: #fff; }
+    .badge-new  { background: #1C1A16; color: #fff; }
+    .badge-sale { background: #E05555; color: #fff; }
+
+    /* Wishlist */
+    .card-wish {
+      position: absolute; top: 14px; right: 14px; z-index: 2;
+      width: 34px; height: 34px; border-radius: 50%;
+      background: rgba(255,255,255,.9); box-shadow: var(--shadow);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: transform .2s, background .2s;
+      font-size: 16px; border: 1px solid rgba(0,0,0,.05);
+    }
+    .card-wish:hover { transform: scale(1.12); }
+    .card-wish.active { background: #FFF0F0; }
+
+    /* Card image */
+    .card-img {
+      height: 200px; position: relative; overflow: hidden;
+      background: linear-gradient(135deg, #EBF4E4 0%, #D4ECCA 60%, #EAF3E2 100%);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .card-img::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: repeating-linear-gradient(90deg, rgba(79,140,46,.05) 0px, rgba(79,140,46,.05) 3px, transparent 3px, transparent 52px);
+    }
+    .card-img-num {
+      position: absolute; bottom: -10px; right: 6px;
+      font-size: 80px; font-weight: 900; line-height: 1;
+      color: rgba(79,140,46,.08); letter-spacing: -.06em; pointer-events: none;
+    }
+    .card-img svg { position: relative; z-index: 1; transition: transform .5s cubic-bezier(.4,0,.2,1); }
+    .product-card:hover .card-img svg { transform: scale(1.06) translateY(-4px); }
+
+    /* Card body */
+    .card-body { padding: 20px; flex: 1; display: flex; flex-direction: column; gap: 12px; }
+    .card-type { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--accent); }
+    .card-name { font-size: 18px; font-weight: 800; color: var(--text); line-height: 1.25; }
+    .card-desc { font-size: 13px; color: var(--muted); line-height: 1.65; }
+
+    /* Specs grid */
+    .card-specs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    }
+    .spec-item {
+      background: var(--bg); border-radius: 10px; padding: 10px 12px;
+      border: 1px solid var(--border2);
+    }
+    .spec-label { font-size: 11px; color: var(--muted); font-weight: 500; margin-bottom: 2px; }
+    .spec-val { font-size: 13px; font-weight: 700; color: var(--text); }
+
+    /* Sizes */
+    .card-sizes { display: flex; flex-wrap: wrap; gap: 6px; }
+    .size-chip {
+      padding: 4px 10px; border-radius: 100px;
+      border: 1.5px solid var(--border2);
+      font-size: 12px; font-weight: 600; color: var(--muted);
+      cursor: pointer; transition: border-color .2s, color .2s, background .2s;
+    }
+    .size-chip:hover, .size-chip.selected {
+      border-color: var(--accent); color: var(--accent); background: var(--accent-lt);
+    }
+
+    /* Card footer */
+    .card-footer {
+      padding: 16px 20px; border-top: 1px solid var(--border2);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      flex-shrink: 0;
+    }
+    .card-price-label { font-size: 11px; color: var(--muted); margin-bottom: 2px; }
+    .card-price { font-size: 22px; font-weight: 900; color: var(--text); letter-spacing: -.02em; }
+    .card-price sup { font-size: 13px; font-weight: 600; vertical-align: super; }
+    .card-price-unit { font-size: 12px; color: var(--muted); font-weight: 500; }
+    .card-cta {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--accent); color: #fff;
+      border-radius: 100px; padding: 11px 20px;
+      font-weight: 700; font-size: 14px; cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .card-cta:hover { transform: translateY(-2px); box-shadow: 0 6px 22px rgba(79,140,46,.35); }
+
+    /* ── LIST VIEW overrides ── */
+    .list-view .product-card { flex-direction: row; }
+    .list-view .card-img { width: 220px; height: auto; min-height: 180px; flex-shrink: 0; }
+    .list-view .card-body { padding: 24px; }
+    .list-view .card-footer { padding: 0 24px 24px; border-top: none; margin-top: auto; }
+    .list-view .card-specs { grid-template-columns: repeat(4,1fr); }
+
+    /* ── EMPTY STATE ── */
+    .empty-state {
+      display: none; flex-direction: column; align-items: center;
+      justify-content: center; text-align: center;
+      padding: 80px 20px; gap: 16px; grid-column: 1/-1;
+    }
+    .empty-state.show { display: flex; }
+    .empty-icon { font-size: 56px; }
+    .empty-title { font-size: 20px; font-weight: 700; color: var(--text); }
+    .empty-text { font-size: 15px; color: var(--muted); max-width: 360px; line-height: 1.65; }
+
+    /* ── PRODUCT MODAL ── */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 200;
+      background: rgba(28,26,22,.65); backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none; transition: opacity .3s; padding: 20px;
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+    .modal {
+      background: var(--bg-card); border-radius: 24px;
+      max-width: 860px; width: 100%; max-height: 90vh; overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      transform: scale(.93) translateY(20px); transition: transform .35s cubic-bezier(.4,0,.2,1);
+    }
+    .modal-overlay.open .modal { transform: scale(1) translateY(0); }
+    .modal-header {
+      display: grid; grid-template-columns: 1fr 1fr; min-height: 280px;
+    }
+    .modal-img {
+      background: linear-gradient(135deg, #EBF4E4 0%, #D4ECCA 60%, #EAF3E2 100%);
+      border-radius: 24px 0 0 0; display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden; padding: 32px;
+    }
+    .modal-img::before {
+      content: ''; position: absolute; inset: 0;
+      background: repeating-linear-gradient(90deg, rgba(79,140,46,.05) 0px, rgba(79,140,46,.05) 3px, transparent 3px, transparent 52px);
+    }
+    .modal-img svg { position: relative; z-index:1; }
+    .modal-info { padding: 32px; display: flex; flex-direction: column; gap: 14px; position: relative; }
+    .modal-close {
+      position: absolute; top: 16px; right: 16px;
+      width: 38px; height: 38px; border-radius: 50%;
+      background: var(--bg); border: 1px solid var(--border2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; color: var(--muted); cursor: pointer;
+      transition: color .2s, background .2s;
+    }
+    .modal-close:hover { color: var(--text); background: var(--bg-alt); }
+    .modal-type { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; color: var(--accent); }
+    .modal-title { font-size: 26px; font-weight: 900; color: var(--text); letter-spacing: -.02em; line-height: 1.2; }
+    .modal-desc { font-size: 14px; color: var(--muted); line-height: 1.7; }
+    .modal-price-row { display: flex; align-items: baseline; gap: 8px; }
+    .modal-price { font-size: 32px; font-weight: 900; color: var(--text); letter-spacing: -.03em; }
+    .modal-price-unit { font-size: 14px; color: var(--muted); }
+    .modal-cta {
+      background: var(--accent); color: #fff; border-radius: 100px;
+      padding: 14px 28px; font-weight: 700; font-size: 15px;
+      cursor: pointer; transition: transform .2s, box-shadow .2s;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .modal-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(79,140,46,.35); }
+    .modal-body { padding: 24px 32px 32px; border-top: 1px solid var(--border2); }
+    .modal-specs-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-bottom: 24px; }
+    .modal-spec { background: var(--bg); border-radius: 12px; padding: 14px 16px; border: 1px solid var(--border2); }
+    .modal-spec-label { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 4px; }
+    .modal-spec-val { font-size: 15px; font-weight: 700; color: var(--text); }
+    .modal-sizes-title { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+    .modal-sizes { display: flex; flex-wrap: wrap; gap: 8px; }
+    .modal-size {
+      padding: 7px 16px; border-radius: 100px;
+      border: 1.5px solid var(--border2);
+      font-size: 13px; font-weight: 600; color: var(--muted);
+      cursor: pointer; transition: border-color .2s, color .2s, background .2s;
+    }
+    .modal-size:hover, .modal-size.sel { border-color: var(--accent); color: var(--accent); background: var(--accent-lt); }
+
+    /* ── FOOTER ── */
+    .footer { padding: 52px 48px 28px; background: var(--text); }
+    .footer-top { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 44px; }
+    .footer-logo { display:flex; align-items:center; gap:2px; font-size:20px; font-weight:900; letter-spacing:-.03em; color:#fff; margin-bottom:14px; }
+    .footer-logo .logo-accent { background:var(--accent); color:#fff; padding:2px 9px; border-radius:7px; }
+    .footer-brand p { font-size:14px; color:rgba(255,255,255,.4); line-height:1.75; max-width:260px; }
+    .footer-socials { display:flex; gap:10px; margin-top:18px; }
+    .footer-social { width:36px; height:36px; border-radius:8px; border:1px solid rgba(255,255,255,.12); display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; color:rgba(255,255,255,.4); transition:border-color .2s,color .2s,background .2s; }
+    .footer-social:hover { border-color:var(--accent); color:var(--accent); }
+    .footer-col-title { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.12em; margin-bottom:18px; color:rgba(255,255,255,.3); }
+    .footer-links { display:flex; flex-direction:column; gap:10px; }
+    .footer-links a { font-size:14px; color:rgba(255,255,255,.55); transition:color .2s; }
+    .footer-links a:hover { color:var(--accent); }
+    .footer-bottom { display:flex; align-items:center; justify-content:space-between; padding-top:24px; border-top:1px solid rgba(255,255,255,.08); font-size:13px; color:rgba(255,255,255,.28); }
+
+    /* ── Responsive ── */
+    @media (max-width:1100px) { .products-grid { grid-template-columns:repeat(2,1fr); } .modal-specs-grid { grid-template-columns:repeat(2,1fr); } .footer-top { grid-template-columns:1fr 1fr; } }
+    @media (max-width:860px) {
+      .nav { padding:16px 20px; } .nav.scrolled { padding:12px 20px; }
+      .nav-links,.nav-right { display:none; } .nav-burger { display:flex; } .mobile-menu { display:flex; }
+      .page-hero { padding:120px 20px 40px; }
+      .filter-bar { padding:0 20px; top:54px; }
+      .catalog-body { padding:24px 20px 60px; }
+      .products-grid { grid-template-columns:1fr; }
+      .list-view .product-card { flex-direction:column; }
+      .list-view .card-img { width:100%; min-height:180px; border-radius:0; }
+      .list-view .card-specs { grid-template-columns:1fr 1fr; }
+      .modal-header { grid-template-columns:1fr; }
+      .modal-img { border-radius:24px 24px 0 0; min-height:200px; }
+      .footer { padding:40px 20px 20px; }
+      .footer-top { grid-template-columns:1fr; }
+      .footer-bottom { flex-direction:column; gap:8px; text-align:center; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- Mobile menu -->
+  <nav class="mobile-menu" id="mobileMenu">
+    <a href="index.html" onclick="closeMobile()">Главная</a>
+    <a href="#" onclick="closeMobile()">О компании</a>
+    <a href="#" onclick="closeMobile()">Каталог</a>
+    <a href="#" onclick="closeMobile()">Проекты</a>
+    <a href="#" onclick="closeMobile()">Контакты</a>
+  </nav>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <a href="index.html" class="nav-logo"><span class="logo-accent">Брус</span>Дом</a>
+    <ul class="nav-links">
+      <li><a href="index.html#about">О компании</a></li>
+      <li><a href="index.html#why">Почему мы</a></li>
+      <li><a href="catalog.html" class="active">Каталог</a></li>
+      <li><a href="index.html#portfolio">Проекты</a></li>
+      <li><a href="index.html#contact">Контакты</a></li>
+    </ul>
+    <div class="nav-right">
+      <span style="font-size:14px;color:var(--muted)">Москва</span>
+      <a href="tel:+74951234567" class="nav-phone">+7 (495) 123-45-67</a>
+    </div>
+    <div class="nav-burger" id="burger" onclick="toggleMobile()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <div class="breadcrumb">
+      <a href="index.html">Главная</a>
+      <span class="breadcrumb-sep">/</span>
+      <span>Каталог</span>
+    </div>
+    <h1>Каталог <span>стенокомплектов</span></h1>
+    <p class="page-hero-sub">Профилированный и клеёный брус, D-log профиль — выберите подходящий вариант для вашего проекта.</p>
+    <div class="results-count" id="resultsCount">9 позиций</div>
+  </div>
+
+  <!-- FILTER BAR -->
+  <div class="filter-bar" id="filterBar">
+    <div class="filter-inner">
+      <div class="filter-group">
+        <span class="filter-group-label">Тип</span>
+        <div class="filter-chips" id="typeFilter">
+          <button class="chip active" data-val="all">Все</button>
+          <button class="chip" data-val="prof">Профилированный</button>
+          <button class="chip" data-val="glued">Клеёный</button>
+          <button class="chip" data-val="dlog">D-log</button>
+        </div>
+      </div>
+      <div class="filter-group">
+        <span class="filter-group-label">Назначение</span>
+        <div class="filter-chips" id="useFilter">
+          <button class="chip active" data-val="all">Все</button>
+          <button class="chip" data-val="house">Дом</button>
+          <button class="chip" data-val="banya">Баня</button>
+          <button class="chip" data-val="guest">Гостевой</button>
+        </div>
+      </div>
+      <div class="filter-group">
+        <span class="filter-group-label">Сечение</span>
+        <div class="filter-chips" id="sizeFilter">
+          <button class="chip active" data-val="all">Все</button>
+          <button class="chip" data-val="sm">до 150 мм</button>
+          <button class="chip" data-val="md">150–200 мм</button>
+          <button class="chip" data-val="lg">от 200 мм</button>
+        </div>
+      </div>
+      <div class="filter-controls">
+        <select class="sort-select" id="sortSelect" onchange="applyFilters()">
+          <option value="default">По умолчанию</option>
+          <option value="price-asc">Цена: сначала дешевле</option>
+          <option value="price-desc">Цена: сначала дороже</option>
+          <option value="popular">Популярные</option>
+        </select>
+        <div class="view-btns">
+          <button class="view-btn active" id="gridBtn" onclick="setView('grid')" title="Сетка">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="0" y="0" width="6" height="6" rx="1.5" fill="currentColor"/><rect x="8" y="0" width="6" height="6" rx="1.5" fill="currentColor"/><rect x="0" y="8" width="6" height="6" rx="1.5" fill="currentColor"/><rect x="8" y="8" width="6" height="6" rx="1.5" fill="currentColor"/></svg>
+          </button>
+          <button class="view-btn" id="listBtn" onclick="setView('list')" title="Список">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="0" y="1" width="14" height="2.5" rx="1.25" fill="currentColor"/><rect x="0" y="5.75" width="14" height="2.5" rx="1.25" fill="currentColor"/><rect x="0" y="10.5" width="14" height="2.5" rx="1.25" fill="currentColor"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CATALOG BODY -->
+  <div class="catalog-body">
+    <div class="products-grid" id="productsGrid">
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">🔍</div>
+        <div class="empty-title">Ничего не найдено</div>
+        <p class="empty-text">Попробуйте изменить параметры фильтрации — мы точно найдём подходящий вариант</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCT MODAL -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+    <div class="modal" id="modal">
+      <div class="modal-header">
+        <div class="modal-img" id="modalImg"></div>
+        <div class="modal-info">
+          <button class="modal-close" onclick="closeModal()">✕</button>
+          <div class="modal-type" id="modalType"></div>
+          <div class="modal-title" id="modalTitle"></div>
+          <div class="modal-desc" id="modalDesc"></div>
+          <div class="modal-price-row">
+            <div class="modal-price" id="modalPrice"></div>
+            <div class="modal-price-unit" id="modalPriceUnit"></div>
+          </div>
+          <button class="modal-cta" onclick="requestProduct()">Запросить расчёт ↗</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="modal-specs-grid" id="modalSpecs"></div>
+        <div class="modal-sizes-title">Доступные сечения</div>
+        <div class="modal-sizes" id="modalSizes"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo"><span class="logo-accent">Брус</span>Дом</div>
+        <p>Производство стенокомплектов из профилированного и клеёного бруса. Собственный завод. Работаем по всей России с 2008 года.</p>
+        <div class="footer-socials">
+          <a href="#" class="footer-social">VK</a>
+          <a href="#" class="footer-social">TG</a>
+          <a href="#" class="footer-social">YT</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Компания</div>
+        <div class="footer-links">
+          <a href="index.html#about">О нас</a>
+          <a href="index.html#why">Преимущества</a>
+          <a href="index.html#portfolio">Проекты</a>
+          <a href="#">Вакансии</a>
+          <a href="index.html#contact">Контакты</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Каталог</div>
+        <div class="footer-links">
+          <a href="#">Профилированный брус</a>
+          <a href="#">Клеёный брус</a>
+          <a href="#">D-log профиль</a>
+          <a href="#">Дополнительные элементы</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Контакты</div>
+        <div class="footer-links">
+          <a href="tel:+74951234567">+7 (495) 123-45-67</a>
+          <a href="mailto:info@brusdом.ru">info@brusdом.ru</a>
+          <a href="#">г. Серпухов, ул. Заводская, 18</a>
+          <a href="#">Пн–Пт: 9:00–18:00</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 БрусДом. Все права защищены.</span>
+      <span>Политика конфиденциальности</span>
+    </div>
+  </footer>
+
+  <script>
+  /* ── DATA ──────────────────────────────────────────────────────── */
+  const products = [
+    {
+      id: 1, type: 'prof', use: ['house','banya'], sizeGroup: 'sm',
+      badge: 'hit', badgeLabel: 'Хит продаж',
+      typeLabel: 'Профилированный брус',
+      name: 'Профилированный брус\n100×150',
+      desc: 'Оптимальный вариант для летнего дачного дома или бани. Быстрый монтаж, минимальная усадка.',
+      price: 2100, priceUnit: '₽ / м²',
+      popular: 95,
+      specs: [
+        { label: 'Древесина', val: 'Сосна / ель' },
+        { label: 'Влажность', val: '≤ 20%' },
+        { label: 'Усадка', val: '3–5 см/м' },
+        { label: 'Срок произв.', val: '20–30 дней' },
+        { label: 'Гарантия', val: '3 года' },
+        { label: 'Сертификат', val: 'ГОСТ 8242-88' },
+      ],
+      sizes: ['100×100', '100×150', '100×200'],
+      svg: `<svg width="140" height="110" viewBox="0 0 140 110" fill="none">
+        <rect x="10" y="60" width="120" height="18" rx="9" fill="#D4ECCA" stroke="#4F8C2E" stroke-width="1.5"/>
+        <rect x="16" y="42" width="108" height="18" rx="9" fill="#EBF4E4" stroke="#326B18" stroke-width="1.2"/>
+        <rect x="10" y="24" width="120" height="18" rx="9" fill="#D4ECCA" stroke="#4F8C2E" stroke-width="1.5"/>
+        <rect x="16" y="6"  width="108" height="18" rx="9" fill="#EBF4E4" stroke="#326B18" stroke-width="1.2"/>
+        <circle cx="128" cy="69" r="9" fill="#C8E8BA" stroke="#4F8C2E" stroke-width="1.5"/>
+        <circle cx="128" cy="69" r="5.5" fill="none" stroke="#4F8C2E" stroke-width=".8"/>
+        <circle cx="128" cy="69" r="2.5" fill="#4F8C2E" opacity=".4"/>
+        <circle cx="122" cy="51" r="9" fill="#DAEECE" stroke="#326B18" stroke-width="1.2"/>
+      </svg>`
+    },
+    {
+      id: 2, type: 'prof', use: ['house','banya'], sizeGroup: 'md',
+      badge: null,
+      typeLabel: 'Профилированный брус',
+      name: 'Профилированный брус\n150×150',
+      desc: 'Универсальный выбор для дома постоянного проживания. Отличное соотношение цены и теплоэффективности.',
+      price: 2850, priceUnit: '₽ / м²',
+      popular: 88,
+      specs: [
+        { label: 'Древесина', val: 'Сосна / ель' },
+        { label: 'Влажность', val: '≤ 20%' },
+        { label: 'Усадка', val: '3–5 см/м' },
+        { label: 'Срок произв.', val: '25–35 дней' },
+        { label: 'Гарантия', val: '3 года' },
+        { label: 'Сертификат', val: 'ГОСТ 8242-88' },
+      ],
+      sizes: ['150×100', '150×150', '150×200'],
+      svg: `<svg width="140" height="110" viewBox="0 0 140 110" fill="none">
+        <rect x="8"  y="58" width="124" height="20" rx="10" fill="#D4ECCA" stroke="#4F8C2E" stroke-width="1.5"/>
+        <rect x="14" y="38" width="112" height="20" rx="10" fill="#EBF4E4" stroke="#326B18" stroke-width="1.2"/>
+        <rect x="8"  y="18" width="124" height="20" rx="10" fill="#D4ECCA" stroke="#4F8C2E" stroke-width="1.5"/>
+        <circle cx="130" cy="68" r="10" fill="#C8E8BA" stroke="#4F8C2E" stroke-width="1.5"/>
+        <circle cx="130" cy="68" r="6" fill="none" stroke="#4F8C2E" stroke-width=".8"/>
+        <circle cx="130" cy="68" r="2.5" fill="#4F8C2E" opacity=".4"/>
+      </svg>`
+    },
+    {
+      id: 3, type: 'prof', use: ['house'], sizeGroup: 'lg',
+      badge: null,
+      typeLabel: 'Профилированный брус',
+      name: 'Профилированный брус\n200×200',
+      desc: 'Мощный стенокомплект для капитального дома. Высокая теплоёмкость, минимальная потребность в дополнительном утеплении.',
+      price: 3400, priceUnit: '₽ / м²',
+      popular: 72,
+      specs: [
+        { label: 'Древесина', val: 'Сосна' },
+        { label: 'Влажность', val: '≤ 22%' },
+        { label: 'Усадка', val: '4–6 см/м' },
+        { label: 'Срок произв.', val: '30–40 дней' },
+        { label: 'Гарантия', val: '3 года' },
+        { label: 'Сертификат', val: 'ГОСТ 8242-88' },
+      ],
+      sizes: ['200×150', '200×200'],
+      svg: `<svg width="140" height="110" viewBox="0 0 140 110" fill="none">
+        <rect x="6"  y="56" width="128" height="24" rx="12" fill="#D4ECCA" stroke="#4F8C2E" stroke-width="1.5"/>
+        <rect x="12" y="32" width="116" height="24" rx="12" fill="#EBF4E4" stroke="#326B18" stroke-width="1.2"/>
+        <rect x="6"  y="8"  width="128" height="24" rx="12" fill="#D4ECCA" stroke="#4F8C2E" stroke-width="1.5"/>
+        <circle cx="132" cy="68" r="12" fill="#C8E8BA" stroke="#4F8C2E" stroke-width="1.5"/>
+        <circle cx="132" cy="68" r="7"  fill="none" stroke="#4F8C2E" stroke-width=".9"/>
+        <circle cx="132" cy="68" r="3"  fill="#4F8C2E" opacity=".4"/>
+      </svg>`
+    },
+    {
+      id: 4, type: 'glued', use: ['house'], sizeGroup: 'md',
+      badge: 'new', badgeLabel: 'Новинка',
+      typeLabel: 'Клеёный брус',
+      name: 'Клеёный брус\n160×160',
+      desc: 'Стабильный, не трескается и не ведёт. Идеален для домов круглогодичного проживания с минимальной усадкой.',
+      price: 4200, priceUnit: '₽ / м²',
+      popular: 80,
+      specs: [
+        { label: 'Ламели', val: '3–5 слоёв' },
+        { label: 'Влажность', val: '10–12%' },
+        { label: 'Усадка', val: '≤ 1 см/м' },
+        { label: 'Срок произв.', val: '35–45 дней' },
+        { label: 'Гарантия', val: '5 лет' },
+        { label: 'Сертификат', val: 'ГОСТ 20850-84' },
+      ],
+      sizes: ['160×120', '160×160', '160×200'],
+      svg: `<svg width="140" height="110" viewBox="0 0 140 110" fill="none">
+        <rect x="8" y="55" width="124" height="18" rx="4" fill="#D4ECCA" stroke="#4F8C2E" stroke-width="1.5"/>
+        <line x1="28" y1="55" x2="28" y2="73" stroke="#326B18" stroke-width=".8"/>
+        <line x1="54" y1="55" x2="54" y2="73" stroke="#326B18" stroke-width=".8"/>
+        <line x1="80" y1="55" x2="80" y2="73" stroke="#326B18" stroke-width=".8"/>
+        <line x1="106" y1="55" x2="106" y2="73" stroke="#326B18" stroke-width=".8"/>
+        <rect x="14" y="37" width="112" height="18" rx="4" fill="#EBF4E4" stroke="#326B18" stroke-width="1.2"/>
+        <rect x="8"  y="19" width="124" height="18" rx="4" fill="#D4ECCA" stroke="#4F8C2E" stroke-width="1.5"/>
+        <rect x="14" y="1"  width="112" height="18" rx="4" fill="#EBF4E4" stroke="#326B18" stroke-width="1.2"/>
+        <line x1="8"  y1="37" x2="132" y2="37" stroke="#4F8C2E" stroke-width="2" stroke-dasharray="4 2"/>
+        <line x1="14" y1="55" x2="126" y2="55" stroke="#4F8C2E" stroke-width="2" stroke-dasharray="4 2"/>
+      </svg>`
+    },
+    {
+      id: 5, type: 'glued', use: ['house'], sizeGroup: 'lg',
+      badge: 'hit', badgeLabel: 'Хит продаж',
+      typeLabel: 'Клеёный брус',
+      name: 'Клеёный брус\n200×200',
+      desc: 'Флагманский продукт. Максимальная прочность и теплоёмкость при нулевой усадке. Лучший выбор для постоянного дома.',
+      price: 5800, priceUnit: '₽ / м²',
+      popular: 91,
+      specs: [
+        { label: 'Ламели', val: '4–6 слоёв' },
+        { label: 'Влажность', val: '10–12%' },
+        { label: 'Усадка', val: '≤ 0.5 см/м' },
+        { label: 'Срок произв.', val: '40–50 дней' },
+        { label: 'Гарантия', val: '5 лет' },
+        { label: 'Сертификат', val: 'ГОСТ 20850-84' },
+      ],
+      sizes: ['200×160', '200×200', '200×240'],
+      svg: `<svg width="140" height="110" viewBox="0 0 140 110" fill="none">
+        <rect x="6"  y="53" width="128" height="22" rx="5" fill="#D4ECCA" stroke="#4F8C2E" stroke-width="1.5"/>
+        <line x1="28" y1="53" x2="28" y2="75" stroke="#326B18" stroke-width=".9"/>
+        <line x1="56" y1="53" x2="56" y2="75" stroke="#326B18" stroke-width=".9"/>
+        <line x1="84" y1="53" x2="84" y2="75" stroke="#326B18" stroke-width=".9"/>
+        <line x1="112" y1="53" x2="112" y2="75" stroke="#326B18" stroke-width=".9"/>
+        <rect x="12" y="31" width="116" height="22" rx="5" fill="#EBF4E4" stroke="#326B18" stroke-width="1.2"/>
+        <rect x="6"  y="9"  width="128" height="22" rx="5" fill="#D4ECCA" stroke="#4F8C2E" stroke-width="1.5"/>
+        <line x1="6"  y1="31" x2="134" y2="31" stroke="#4F8C2E" stroke-width="2.2" stroke-dasharray="5 2"/>
+        <line x1="12" y1="53" x2="128" y2="53" stroke="#4F8C2E" stroke-width="2.2" stroke-dasharray="5 2"/>
+      </svg>`
+    },
+    {
+      id: 6, type: 'glued', use: ['house'], sizeGroup: 'lg',
+      badge: null,
+      typeLabel: 'Клеёный брус',
+      name: 'Клеёный брус\n240×240',
+      desc: 'Максимальное сечение для крупных проектов. Двухэтажные дома, гостиницы, коммерческие объекты.',
+      price: 7200, priceUnit: '₽ / м²',
+      popular: 55,
+      specs: [
+        { label: 'Ламели', val: '5–7 слоёв' },
+        { label: 'Влажность', val: '10–12%' },
+        { label: 'Усадка', val: '≤ 0.5 см/м' },
+        { label: 'Срок произв.', val: '45–55 дней' },
+        { label: 'Гарантия', val: '5 лет' },
+        { label: 'Сертификат', val: 'ГОСТ 20850-84' },
+      ],
+      sizes: ['240×200', '240×240'],
+      svg: `<svg width="140" height="110" viewBox="0 0 140 110" fill="none">
+        <rect x="4"  y="52" width="132" height="26" rx="5" fill="#D4ECCA" stroke="#4F8C2E" stroke-width="1.5"/>
+        <line x1="30" y1="52" x2="30" y2="78" stroke="#326B18" stroke-width=".9"/>
+        <line x1="60" y1="52" x2="60" y2="78" stroke="#326B18" stroke-width=".9"/>
+        <line x1="90" y1="52" x2="90" y2="78" stroke="#326B18" stroke-width=".9"/>
+        <line x1="116" y1="52" x2="116" y2="78" stroke="#326B18" stroke-width=".9"/>
+        <rect x="10" y="26" width="120" height="26" rx="5" fill="#EBF4E4" stroke="#326B18" stroke-width="1.2"/>
+        <rect x="4"  y="0"  width="132" height="26" rx="5" fill="#D4ECCA" stroke="#4F8C2E" stroke-width="1.5"/>
+        <line x1="4"  y1="26" x2="136" y2="26" stroke="#4F8C2E" stroke-width="2.2" stroke-dasharray="5 2"/>
+        <line x1="10" y1="52" x2="130" y2="52" stroke="#4F8C2E" stroke-width="2.2" stroke-dasharray="5 2"/>
+      </svg>`
+    },
+    {
+      id: 7, type: 'dlog', use: ['house','banya'], sizeGroup: 'lg',
+      badge: 'new', badgeLabel: 'Новинка',
+      typeLabel: 'D-log профиль',
+      name: 'D-log профиль\n200×200',
+      desc: 'Снаружи выглядит как оцилиндрованное бревно, внутри — идеально плоская стена. Лучший выбор для эстетики + комфорта.',
+      price: 3900, priceUnit: '₽ / м²',
+      popular: 78,
+      specs: [
+        { label: 'Древесина', val: 'Сосна' },
+        { label: 'Влажность', val: '≤ 20%' },
+        { label: 'Профиль', val: 'D-образный' },
+        { label: 'Срок произв.', val: '30–40 дней' },
+        { label: 'Гарантия', val: '3 года' },
+        { label: 'Сертификат', val: 'ГОСТ 9685-61' },
+      ],
+      sizes: ['200×150', '200×200'],
+      svg: `<svg width="140" height="110" viewBox="0 0 140 110" fill="none">
+        <path d="M10 75 Q10 64 20 64 L120 64 Q130 64 130 75 L130 88 L10 88 Z" fill="#D4ECCA" stroke="#4F8C2E" stroke-width="1.5"/>
+        <rect x="10" y="50" width="120" height="14" rx="0" fill="#EBF4E4" stroke="#326B18" stroke-width="1.2"/>
+        <path d="M10 36 L130 36 L130 50 L10 50 Z" fill="#D4ECCA" stroke="#4F8C2E" stroke-width="1.5"/>
+        <path d="M10 36 Q10 22 20 22 L120 22 Q130 22 130 36" fill="#EBF4E4" stroke="#326B18" stroke-width="1.2"/>
+        <line x1="10" y1="50" x2="130" y2="50" stroke="#4F8C2E" stroke-width="1.8"/>
+        <line x1="10" y1="64" x2="130" y2="64" stroke="#4F8C2E" stroke-width="1.8"/>
+        <line x1="10" y1="57" x2="130" y2="57" stroke="#326B18" stroke-width=".8" stroke-dasharray="5 3"/>
+        <line x1="10" y1="43" x2="130" y2="43" stroke="#326B18" stroke-width=".8" stroke-dasharray="5 3"/>
+      </svg>`
+    },
+    {
+      id: 8, type: 'dlog', use: ['house'], sizeGroup: 'lg',
+      badge: null,
+      typeLabel: 'D-log профиль',
+      name: 'D-log профиль\n240×200',
+      desc: 'Увеличенное сечение для двухэтажных домов. Монументальный внешний вид бревенчатого дома при ровных внутренних стенах.',
+      price: 4600, priceUnit: '₽ / м²',
+      popular: 60,
+      specs: [
+        { label: 'Древесина', val: 'Сосна' },
+        { label: 'Влажность', val: '≤ 20%' },
+        { label: 'Профиль', val: 'D-образный' },
+        { label: 'Срок произв.', val: '35–45 дней' },
+        { label: 'Гарантия', val: '3 года' },
+        { label: 'Сертификат', val: 'ГОСТ 9685-61' },
+      ],
+      sizes: ['240×200', '240×240'],
+      svg: `<svg width="140" height="110" viewBox="0 0 140 110" fill="none">
+        <path d="M6 78 Q6 66 16 66 L124 66 Q134 66 134 78 L134 92 L6 92 Z" fill="#D4ECCA" stroke="#4F8C2E" stroke-width="1.5"/>
+        <rect x="6" y="53" width="128" height="13" rx="0" fill="#EBF4E4" stroke="#326B18" stroke-width="1.2"/>
+        <path d="M6 53 L134 53 L134 66 L6 66 Z" fill="#D4ECCA" stroke="#4F8C2E" stroke-width="1.5"/>
+        <path d="M6 38 L134 38 L134 53 L6 53 Z" fill="#EBF4E4" stroke="#326B18" stroke-width="1.2"/>
+        <path d="M6 38 Q6 22 18 22 L122 22 Q134 22 134 38" fill="#D4ECCA" stroke="#4F8C2E" stroke-width="1.5"/>
+        <line x1="6" y1="53" x2="134" y2="53" stroke="#4F8C2E" stroke-width="1.8"/>
+        <line x1="6" y1="66" x2="134" y2="66" stroke="#4F8C2E" stroke-width="1.8"/>
+      </svg>`
+    },
+    {
+      id: 9, type: 'prof', use: ['banya','guest'], sizeGroup: 'md',
+      badge: 'sale', badgeLabel: '−10%',
+      typeLabel: 'Профилированный брус',
+      name: 'Профилированный брус\n150×200',
+      desc: 'Специальная серия для бань и гостевых домов. Усиленные пазогребневые соединения обеспечивают герметичность сруба.',
+      price: 2650, priceUnit: '₽ / м²',
+      popular: 83,
+      specs: [
+        { label: 'Древесина', val: 'Ель' },
+        { label: 'Влажность', val: '≤ 20%' },
+        { label: 'Соединение', val: 'Финский шип' },
+        { label: 'Срок произв.', val: '20–30 дней' },
+        { label: 'Гарантия', val: '3 года' },
+        { label: 'Сертификат', val: 'ГОСТ 8242-88' },
+      ],
+      sizes: ['150×150', '150×200', '150×250'],
+      svg: `<svg width="140" height="110" viewBox="0 0 140 110" fill="none">
+        <rect x="8"  y="57" width="124" height="20" rx="9" fill="#D4ECCA" stroke="#4F8C2E" stroke-width="1.5"/>
+        <rect x="14" y="35" width="112" height="22" rx="5" fill="#EBF4E4" stroke="#326B18" stroke-width="1.2"/>
+        <rect x="8"  y="13" width="124" height="22" rx="9" fill="#D4ECCA" stroke="#4F8C2E" stroke-width="1.5"/>
+        <line x1="30" y1="35" x2="30" y2="57" stroke="#326B18" stroke-width=".8"/>
+        <line x1="60" y1="35" x2="60" y2="57" stroke="#326B18" stroke-width=".8"/>
+        <line x1="90" y1="35" x2="90" y2="57" stroke="#326B18" stroke-width=".8"/>
+        <line x1="114" y1="35" x2="114" y2="57" stroke="#326B18" stroke-width=".8"/>
+        <circle cx="130" cy="67" r="10" fill="#C8E8BA" stroke="#4F8C2E" stroke-width="1.5"/>
+        <circle cx="130" cy="67" r="6" fill="none" stroke="#4F8C2E" stroke-width=".8"/>
+      </svg>`
+    },
+  ];
+
+  /* ── STATE ─────────────────────────────────────────────────────── */
+  let activeType = 'all';
+  let activeUse  = 'all';
+  let activeSize = 'all';
+  let activeSort = 'default';
+  let currentView = 'grid';
+  let openProduct = null;
+
+  /* ── RENDER ────────────────────────────────────────────────────── */
+  function getFiltered() {
+    let list = products.filter(p => {
+      if (activeType !== 'all' && p.type !== activeType) return false;
+      if (activeUse  !== 'all' && !p.use.includes(activeUse)) return false;
+      if (activeSize !== 'all' && p.sizeGroup !== activeSize) return false;
+      return true;
+    });
+    if (activeSort === 'price-asc')  list = [...list].sort((a,b) => a.price - b.price);
+    if (activeSort === 'price-desc') list = [...list].sort((a,b) => b.price - a.price);
+    if (activeSort === 'popular')    list = [...list].sort((a,b) => b.popular - a.popular);
+    return list;
+  }
+
+  function renderCards() {
+    const grid = document.getElementById('productsGrid');
+    const filtered = getFiltered();
+
+    document.getElementById('resultsCount').textContent =
+      filtered.length === 0 ? 'Ничего не найдено'
+      : filtered.length + ' ' + plural(filtered.length, 'позиция','позиции','позиций');
+
+    grid.classList.add('filtering');
+    setTimeout(() => {
+      // clear all except empty state
+      [...grid.children].forEach(c => { if (!c.classList.contains('empty-state')) c.remove(); });
+      const empty = document.getElementById('emptyState');
+
+      if (filtered.length === 0) {
+        empty.classList.add('show');
+        grid.classList.remove('filtering');
+        return;
+      }
+      empty.classList.remove('show');
+
+      filtered.forEach((p, i) => {
+        const card = document.createElement('div');
+        card.className = 'product-card reveal delay-' + Math.min(i+1, 9);
+        card.innerHTML = buildCard(p);
+        grid.appendChild(card);
+      });
+
+      // re-observe
+      document.querySelectorAll('.product-card.reveal:not(.visible)').forEach(el => revealObs.observe(el));
+      grid.classList.remove('filtering');
+    }, 220);
+  }
+
+  function buildCard(p) {
+    const badge = p.badge ? `<div class="card-badge badge-${p.badge}">${p.badgeLabel}</div>` : '';
+    return `
+      ${badge}
+      <div class="card-wish" onclick="toggleWish(event,${p.id})">🤍</div>
+      <div class="card-img">
+        ${p.svg}
+        <div class="card-img-num">${String(p.id).padStart(2,'0')}</div>
+      </div>
+      <div class="card-body">
+        <div class="card-type">${p.typeLabel}</div>
+        <div class="card-name">${p.name.replace('\n','<br>')}</div>
+        <div class="card-desc">${p.desc}</div>
+        <div class="card-specs">
+          <div class="spec-item"><div class="spec-label">Влажность</div><div class="spec-val">${p.specs[1].val}</div></div>
+          <div class="spec-item"><div class="spec-label">Усадка</div><div class="spec-val">${p.specs[2].val}</div></div>
+          <div class="spec-item"><div class="spec-label">Срок</div><div class="spec-val">${p.specs[3].val}</div></div>
+          <div class="spec-item"><div class="spec-label">Гарантия</div><div class="spec-val">${p.specs[4].val}</div></div>
+        </div>
+        <div class="card-sizes">
+          ${p.sizes.map((s,i) => `<button class="size-chip${i===0?' selected':''}" onclick="selectSize(event,'${s}')">${s}</button>`).join('')}
+        </div>
+      </div>
+      <div class="card-footer">
+        <div>
+          <div class="card-price-label">Цена от</div>
+          <div class="card-price">${p.price.toLocaleString('ru')}<sup>₽</sup> <span class="card-price-unit">/ м²</span></div>
+        </div>
+        <button class="card-cta" onclick="openModal(${p.id})">Подробнее ↗</button>
+      </div>`;
+  }
+
+  function plural(n, one, few, many) {
+    const mod10 = n % 10, mod100 = n % 100;
+    if (mod10 === 1 && mod100 !== 11) return n + ' ' + one;
+    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 10 || mod100 >= 20)) return n + ' ' + few;
+    return n + ' ' + many;
+  }
+
+  /* ── FILTERS ───────────────────────────────────────────────────── */
+  function setupChips(groupId, stateKey) {
+    document.getElementById(groupId).addEventListener('click', e => {
+      const chip = e.target.closest('.chip');
+      if (!chip) return;
+      document.querySelectorAll(`#${groupId} .chip`).forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      if (stateKey === 'type') activeType = chip.dataset.val;
+      if (stateKey === 'use')  activeUse  = chip.dataset.val;
+      if (stateKey === 'size') activeSize = chip.dataset.val;
+      renderCards();
+    });
+  }
+
+  function applyFilters() {
+    activeSort = document.getElementById('sortSelect').value;
+    renderCards();
+  }
+
+  /* ── VIEW ──────────────────────────────────────────────────────── */
+  function setView(v) {
+    currentView = v;
+    const grid = document.getElementById('productsGrid');
+    grid.classList.toggle('list-view', v === 'list');
+    document.getElementById('gridBtn').classList.toggle('active', v === 'grid');
+    document.getElementById('listBtn').classList.toggle('active', v === 'list');
+  }
+
+  /* ── WISHLIST ──────────────────────────────────────────────────── */
+  function toggleWish(e, id) {
+    e.stopPropagation();
+    const btn = e.currentTarget;
+    const active = btn.classList.toggle('active');
+    btn.textContent = active ? '❤️' : '🤍';
+  }
+
+  /* ── SIZE CHIPS ────────────────────────────────────────────────── */
+  function selectSize(e, size) {
+    e.stopPropagation();
+    const parent = e.currentTarget.closest('.card-sizes');
+    parent.querySelectorAll('.size-chip').forEach(c => c.classList.remove('selected'));
+    e.currentTarget.classList.add('selected');
+  }
+
+  /* ── MODAL ─────────────────────────────────────────────────────── */
+  function openModal(id) {
+    const p = products.find(x => x.id === id);
+    if (!p) return;
+    openProduct = p;
+
+    document.getElementById('modalImg').innerHTML   = p.svg;
+    document.getElementById('modalType').textContent  = p.typeLabel;
+    document.getElementById('modalTitle').textContent = p.name.replace('\n',' ');
+    document.getElementById('modalDesc').textContent  = p.desc;
+    document.getElementById('modalPrice').textContent = p.price.toLocaleString('ru') + ' ₽';
+    document.getElementById('modalPriceUnit').textContent = '/ м²';
+
+    document.getElementById('modalSpecs').innerHTML = p.specs
+      .map(s => `<div class="modal-spec"><div class="modal-spec-label">${s.label}</div><div class="modal-spec-val">${s.val}</div></div>`)
+      .join('');
+
+    document.getElementById('modalSizes').innerHTML = p.sizes
+      .map((s,i) => `<button class="modal-size${i===0?' sel':''}" onclick="selectModalSize(this)">${s}</button>`)
+      .join('');
+
+    document.getElementById('modalOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function selectModalSize(el) {
+    document.querySelectorAll('.modal-size').forEach(s => s.classList.remove('sel'));
+    el.classList.add('sel');
+  }
+
+  function closeModal(e) {
+    if (!e || e.target === document.getElementById('modalOverlay') || e.currentTarget?.classList?.contains('modal-close')) {
+      document.getElementById('modalOverlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  }
+
+  function requestProduct() {
+    document.getElementById('modalOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+    window.location.href = 'index.html#contact';
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { closeModal(); }
+  });
+
+  /* ── MOBILE MENU ───────────────────────────────────────────────── */
+  const burger = document.getElementById('burger');
+  const mob    = document.getElementById('mobileMenu');
+  function toggleMobile() { burger.classList.toggle('open'); mob.classList.toggle('open'); document.body.style.overflow = mob.classList.contains('open') ? 'hidden' : ''; }
+  function closeMobile()  { burger.classList.remove('open'); mob.classList.remove('open'); document.body.style.overflow = ''; }
+
+  /* ── CURSOR ────────────────────────────────────────────────────── */
+  const cursor = document.getElementById('cursor');
+  const ring   = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  (function animCursor() {
+    cursor.style.left = mx+'px'; cursor.style.top = my+'px';
+    rx += (mx-rx)*.12; ry += (my-ry)*.12;
+    ring.style.left = rx+'px'; ring.style.top = ry+'px';
+    requestAnimationFrame(animCursor);
+  })();
+
+  /* ── NAV ───────────────────────────────────────────────────────── */
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 40), { passive: true });
+
+  /* ── REVEAL ────────────────────────────────────────────────────── */
+  const revealObs = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); revealObs.unobserve(e.target); }
+  }), { threshold: 0.1 });
+
+  /* ── INIT ──────────────────────────────────────────────────────── */
+  setupChips('typeFilter', 'type');
+  setupChips('useFilter',  'use');
+  setupChips('sizeFilter', 'size');
+  renderCards();
+  </script>
+</body>
+</html>
